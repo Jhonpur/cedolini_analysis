@@ -13,18 +13,18 @@ services:
     volumes:
       - .:/app
 
-  db:
-    image: postgres:15
-    container_name: mydb
-    restart: always
-    environment:
-      POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
-      POSTGRES_DB: mydb
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
+    db:
+      image: postgres:16
+      container_name: cedolini-db
+      environment:
+        POSTGRES_USER: admin
+        POSTGRES_PASSWORD: admin
+        POSTGRES_DB: cedolini
+      ports:
+        - "5432:5432"
+      volumes:
+        - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+        - pgdata:/var/lib/postgresql/data
 
 volumes:
   pgdata:
