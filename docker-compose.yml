@@ -8,23 +8,25 @@ services:
     ports:
       - "8000:8000"  # FastAPI
       - "3000:3000"  # WebUI
+      - "8888:8888"  # Jupyter Notebook
     environment:
       DATABASE_URL: "postgresql://myuser:mypassword@db:5432/mydb"
+      JUPYTER_TOKEN: "mysecret"   # token per sicurezza
     volumes:
       - .:/app
 
-    db:
-      image: postgres:16
-      container_name: cedolini-db
-      environment:
-        POSTGRES_USER: admin
-        POSTGRES_PASSWORD: admin
-        POSTGRES_DB: cedolini
-      ports:
-        - "5432:5432"
-      volumes:
-        - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-        - pgdata:/var/lib/postgresql/data
+  db:
+    image: postgres:16
+    container_name: cedolini-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: cedolini
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pgdata:/var/lib/postgresql/data
 
 volumes:
   pgdata:
