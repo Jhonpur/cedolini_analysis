@@ -1,0 +1,12 @@
+from pymupdf_estrattore import estrattore_pymupdf
+
+
+path_3 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 03 - mese 01.2025_clean.pdf"
+path_5 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 05 - mese 01.2025_clean.pdf"
+path_22 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 22 - mese 01.2025_clean.pdf"
+
+busta_dict = {}
+estrattore_pymupdf(path_3,busta_dict)
+
+for chiave, valore in busta_dict.items():
+    print(f"{chiave}: {valore}")
