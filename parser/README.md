@@ -1,67 +1,158 @@
-# Parser Structure
-il parser usa due estrattori diversi: pymupdf e pdfplumber.
-pymupdf viene usato per estrare in  maniera semplice e pulitita la parte della busta paga relativa ai progressi,T.F.R e ratei
-mentre pdfplumber viene usato per estrare tutto il resto.
+# Modulo di Parsing – Parser
 
-la strategia usata per l'estrazione è la seguente: 
-con pymupdf , facciamo l'estrazione della pagina dove si trova le informazioni che ci servono (ultima pagina ).
+Questa componente fa parte del progetto **Cedolini analysis** e si occupa della **fase di parsing delle buste paga in PDF testuale**.  
+L’obiettivo è leggere i documenti e restituire un **dizionario Python strutturato** con tutte le informazioni principali.
 
-con pdfplumber , la strategia è diversa: usiamo una funzionalita avanza di questa libreria che ci permette di suddividere il documento in blocchi (bbox) o zone specifiche per fare un'estrazione mirata.
-per questo  usiamo delle coordinate(x0,top,x1,bottom) per delimitare porzioni del documento ,poi facciamo l'estrazione su questa porsione . abbiamo quindi suddiviso il documento in tanti porzioni quante ci servivano per il progetto.
-viene riportato qui sotto le coordinate delle diversi zone(bbox) del documento:
+---
 
-BBOXES = {
-    #==================pagina 1================================
-    "azienda": (29, 20, 420, 115), #pagina 1
-    "info aggiuntive": (29, 120, 580, 270), #pagina 1
-    "periodo riferimento": (29, 270, 580, 300), #pagina 1
-    "giorni lavorati": (28, 295, 580, 720), #pagina 1
-    "ore totali": (28, 728, 580, 825),  #pagina 1
-    #=================pagina 2=================================
-    "codice azienda":(24, 23, 430, 45), #pagina 2
-    "indirizzo": (24, 47, 430, 72), #pagina 2
-    "cod_fiscale": (24, 73, 270, 92),  #pagina 2
-    "filliale/dipendenza":(252, 73, 430, 92), #pagina 2
-    "centro_di_costo":(24, 97, 430, 130), #pagina 2
-    "periodo_di_retribuzione":(410, 93, 580, 130), #pagina 2
-    "codice_dipendente": (24, 131, 80, 155), #pagina 2
-    "cognome_e_nome": (90, 131, 445, 155), #pagina 2
-    "codice_fiscale" : (445, 131, 550, 155), #pagina 2
-    "matricola": (547, 131, 590, 155), #pagina 2
-    #"info_contratto":(24, 156, 580, 180), #pagina 2
-    "data_di_nascita":(24, 156, 75, 180), #pagina 2
-    "data_assunzione": (70, 156, 120, 180), #pagina 2
-    "data_cessazione": (118, 156, 165, 180), #pagina 2
-    "ope/imp": (165, 156, 350, 180), #pagina 2
-    "qta_partime": (348, 156, 445, 180), #pagina 2
-    "giorni_detrazioni": (260, 181, 290, 200), #pagina 2 
-    "prossimo_scatto": (38, 254, 75, 270), #pagina 2
-    "netto_al_mese": (420, 697, 580, 755), #pagina 2
-    "inps": (24, 181, 103, 200)  , #pagina 2, tutta la sezione inps
-    "inps_settimane": (24, 181, 52, 200), #pagina 2
-    "inps_giorni": (51, 181, 77, 200), #pagina 2
-    "inps_ore":(76, 181, 103, 200), #pagina 2
-    "minimale": (102, 181, 136, 200), #pagina 2 , tutta la sezione 
-    "minimale_giorni": (101, 181, 121, 200), #pagina 2
-    "minimale_ore": (120, 181, 135, 200), #pagina 2
-    "lavorato": (133, 181, 265, 200), #pagna 2 , tutta la sezione
-    "lavorato_giorni": (134, 181, 167, 200), #pagina 2
-    "lavorato_ore_ordinarie": (166, 181, 219, 200), #pagina 2
-    "lavorato_ore_straordinarie": (218, 181, 264, 200), #pagina 2
+## Funzionalità
+- Estrazione di dati **anagrafici e aziendali**.
+- Parsing dei dati relativi a **dipendente, retribuzione, ore lavorate, trattenute, progressivi, TFR e ratei ecc..**.
+- Analisi di PDF **testuali** (non scansionati) tramite coordinate e regex.
+- Output in un **dizionario** facilmente riutilizzabile dal resto del progetto.
 
-    "conguaglio": (26, 610, 580, 645), #pagina 2 , fatto con pymupdf
-    "progressivi": (26, 647, 580, 670), #pagina 2 ,fatto con pymupdf
-    "tfr": (26, 671, 580, 695) , #pagina 2 , fatto con pymupdf
-    "ratei": (26, 697, 420, 755), #pagina 2, fatto con pymupdf
+---
 
-    "elementi_retributivi": (72, 202, 580, 275), #pagina 2
-    "elementi_retributivi_colonna_1": (72, 202, 155, 275), #pagina 2
-    "elementi_retributivi_colonna_2":(153, 202, 239, 275), #pagina 2
-    "elementi_retributivi_colonna_3":(237, 202, 323, 275), #pagina 2
-    "elementi_retributivi_colonna_4":(322, 202, 405, 275), #pagina 2
-    "elementi_retributivi_colonna_5":(406, 202, 492, 275), #pagina 2
-    "elementi_retributivi_colonna_6":(490, 202, 575, 275), #pagina 2
-    "voci_variabile": (30, 272, 590, 600), #pagina 2
-    
+## Tecnologie utilizzate
+- [Python 3.10+](https://www.python.org/)  
+- [pdfplumber](https://github.com/jsvine/pdfplumber) – estrazione di testo e tabelle.  
+- [PyMuPDF (fitz)](https://pymupdf.readthedocs.io/) – lavoro sulle coordinate del PDF.  
+- [regex (re)](https://docs.python.org/3/library/re.html) – parsing di stringhe.  
 
+---
+
+## Installazione
+Installa le dipendenze necessarie contenute nel file requirements.txt della cartella mediante il commando pip seguente:
+
+pip install -r requirements.txt
+
+## Utilizzo
+
+Il modulo mette a disposizione due funzioni principali (contenute in due script Python).
+Entrambe ricevono come parametri: Il path del PDF (str) e Un dizionario (dict) → che verrà popolato con i dati estratti.
+
+dallo script pymupdf_estrattore.py si deve importare la funzione estrattore_pymupdf 
+dallo script pdfplumber_estrattore.py si deve importare la funzione estrattore_pdfplumber
+
+esempio:
+```
+    from parser.pdfplumber_estrattore import estrattore_pdfplumber
+    from parser.pymupdf_estrattore import estrattore_pymupdf
+
+    pdf_path = "busta_paga.pdf"
+    busta_dict = {}
+
+    # Estrazione dei dati
+    #prima si usa estrattore_pdfplumber e poi estrattore_pymupdf
+    estrattore_pdfplumber(pdf_path, busta_dict)
+    estrattore_pymupdf(pdf_path, busta_dict)
+
+    print(busta_dict)
+
+```
+
+esempio di output:
+{
+  "info_azienda": [
+    ("nome_azienda", "G. MARIANI SRL"),
+    ("indirizzo_azienda", "VIA VITTORIO EMANUELE 6, 20900 MONZA (MB)"),
+    ("codice_azienda", "000200"),
+    ("ragione_sociale", "G. MARIANI SRL"),
+    ("codice_fiscale_azienda", "03672240151"),
+    ("posizione_inps", "4932021881/01"),
+    ("p.a.t. inail", "025038632/58"),
+    ("filliale", "0000000001 , monza")
+  ],
+  "info_dipendente": [
+    ("nome_e_cognome_dip", "COLOMBI ELISA"),
+    ("indirizzo_dipendente", "VIA DON ETTORE CAZZANIGA 13, 20845 SOVICO (MB)"),
+    ("codice_dipendente", "0000003"),
+    ("codice_fiscale_dipendente", "CLMLSE69D46I690O"),
+    ("matricola", "000015"),
+    ("data_di_nascita", "06-04-1969")
+  ],
+  "elementi_della_retribuzione": [
+    ("paga_base", "1.613,11000"),
+    ("scatti_n.9,00", "205,47000"),
+    ("conting.", "532,54000"),
+    ("3'elemen.", "11,36000"),
+    ("s.minimo_s", "171,64000"),
+    ("sup.ass.", "514,56000"),
+    ("totale", "3.048,68000")
+  ],
+  "inps": [
+    ("inps_settimane", "4"),
+    ("inps_giorni", "26"),
+    ("inps_ore", "139")
+  ],
+  "minimale": [
+    ("minimale_giorni", "1"),
+    ("minimale_ore", "139")
+  ],
+  "lavorato": [
+    ("lavorato_giorni", "19"),
+    ("lavorato_ore_ordinarie", "113,50"),
+    ("lavorato_ore_straordinarie", None)
+  ],
+  "lista_gorni_ore_lavorate": [
+    ("DO 1", 0),
+    ("LU 2", 0),
+    ("MA 3", "6,30"),
+    ("ME 4", "6,30"),
+    ("GI 5", "6,30"),
+    ("VE 6", "6,30"),
+    ("SA 7", "4,00"),
+    ...
+  ],
+  "ore_ordinarie": "113,30",
+  "periodo_riferimento": "Dicembre 2024",
+  "tipo_lavoro": "Lavoro dipendente",
+  "periodo_di_retribuzione": "Gennaio 2025",
+  "variabi_di": "12/2024",
+  "data_di_assunzione": "02-01-1991",
+  "data_cessazione": None,
+  "OPE": None,
+  "tipo_livello": "Livello 2",
+  "qta_part_time": "75.00%",
+  "giorni_detrazioni": "31",
+  "prossimo_scatto": "7-2027",
+  "netto_al_mese": "1.679,00€",
+  "totale_competenze": "4.660,96",
+  "totale_trattenute": "2.981,96",
+  "arrotondamento": None,
+  "centro_di_costo": "LABORATORIO 2",
+  "tipo_costo": None,
+  "ragg.app": None,
+  "progressivi": [
+    ("imp._inps", "2.287,00"),
+    ("imp._inail", "1.562,00"),
+    ("imp._irpef", "1.908,23"),
+    ("irpef_pagata", "176,23")
+  ],
+  "tfr": [
+    ("f.do_31/12", "22.090,07"),
+    ("rivalutaz.", "124,10"),
+    ("imp.rival.", "21,10"),
+    ("quota_anno", "164,45"),
+    ("tfr_a_fondi", None),
+    ("anticipi", None)
+  ],
+  "ratei": [
+    ("ferie.residuo_AP", "-572,11382"),
+    ("ferie.Maturato", "10,50000"),
+    ("ferie.Saldo", "-561,61382"),
+    ("perm.ex-fs.residuo_AP", "-9,42004"),
+    ("perm.ex-fs.Maturato", "2,00000"),
+    ("perm.ex-fs.Saldo", "-7,42004"),
+    ("permessi.residuo_AP", "-23,86085"),
+    ("permessi.Maturato", "3,50000"),
+    ("permessi.Saldo", "-20,36085")
+  ]
 }
+
+
+
+## Note
+Questo modulo si occupa solo del parsing: riceve PDF testuali e produce un dizionario con i dati estratti.
+La validazione, gestione e utilizzo di questi dati è delegata ad altre parti del progetto.
+
