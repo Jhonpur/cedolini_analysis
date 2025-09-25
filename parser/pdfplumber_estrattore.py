@@ -140,8 +140,8 @@ def funzione_est_periodo_rif(bbox,pdf) -> dict:
 
     pattern = re.compile(r"^([A-Za-z]+ \d{4})\s+([A-Z0-9]{16})\s+(\d+/\d+)\s+(.+)$") #pattern per l'estrazione dei dati secondo l formato 
     match = pattern.match(lista_info[1].strip())
-    #dati["periodo_riferimento"] = match.group(1) or None
-    dati["codice_fiscale"]= match.group(2) or None
+    dati["periodo_riferimento"] = match.group(1) or None
+    #dati["codice_fiscale"]= match.group(2) or None
     #dati["pat_inail"]= match.group(3) or None
     dati["tipo_lavoro"]= match.group(4) or None 
     return dati
@@ -353,7 +353,7 @@ def funzione_est_codice_fiscale(bbox,pdf) -> dict:
     for line in text.split('\n'): 
         lista_info.append(line)  #struttura lista : ['CodicesFiscale s', 'xxxxxxxxxx']
     #print(lista_info)     
-    dati["codice_fiscale_pagina_2"] = lista_info[1] 
+    dati["codice_fiscale_dipendente"] = lista_info[1] 
     return dati
 
 

@@ -6,7 +6,12 @@ path_3 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_
 path_5 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 05 - mese 01.2025_clean.pdf"
 path_22 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 22 - mese 01.2025_clean.pdf"
 
+#non funzionano perche sono immagini 
+path_6 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 06 - mese 01.2025_clean.pdf"
+path_10 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\Azienda 200 dip 10 - mese 01.2025_clean.pdf"
+
 busta_dict = {}
+
 estrattore_pdfplumber(path_3,busta_dict)
 estrattore_pymupdf(path_3,busta_dict)
 
