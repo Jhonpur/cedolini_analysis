@@ -213,6 +213,3 @@ def gestisci_riga_speciale(riga: str):
             row["COMPETENZE"] = norm_after[1]
 
     return row
-
-if __name__ == "__main__":
-    print(extract_pdf())  # Usa il percorso di default o specificane uno tuo
