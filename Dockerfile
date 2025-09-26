@@ -50,8 +50,11 @@ COPY --from=python-base /opt/venv /opt/venv
 WORKDIR /app
 COPY . .
 
-# Espone porte per API e WebUI
-EXPOSE 8000 3000
+# Espone porte per API e WebUI + jupyter
+EXPOSE 8000 3000 8888
 
 # Comando di default (FastAPI + WebUI)
-CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8000"] # & npm run dev --prefix webui
+# CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8000"] # & npm run dev --prefix webui
+
+# Comando di default (FastAPI + WebUI)
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8000"]

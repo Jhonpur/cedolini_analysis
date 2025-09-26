@@ -5,3 +5,7 @@ matplotlib
 psycopg2-binary
 sqlalchemy
 alembic
+pdfplumber
+notebook
+jupyterlab
+aspose-pdf
