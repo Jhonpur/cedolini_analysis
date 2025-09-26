@@ -1,0 +1,17 @@
+{
+  "name": "Cedolini Analysis",
+  "dockerFile": "../Dockerfile",
+  "context": "..",
+  "appPort": [8000, 3000],
+  "settings": {
+    "python.pythonPath": "/opt/venv/bin/python"
+  },
+  "forwardPorts": [8000, 3000, 8888],
+  "postCreateCommand": "pip install -r requirements.txt",
+  "extensions": [
+    "ms-python.python",
+    "ms-azuretools.vscode-docker",
+    "dbaeumer.vscode-eslint"
+  ],
+  "postCreateCommand": "pip install -r requirements.txt"
+}
