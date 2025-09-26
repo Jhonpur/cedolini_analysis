@@ -16,4 +16,4 @@ estrattore_pdfplumber(path_22,busta_dict)
 estrattore_pymupdf(path_22,busta_dict)
 
 for chiave, valore in busta_dict.items():
-    print(f"{chiave}: {valore}")
+    print(f"{chiave}: {valore}") 
