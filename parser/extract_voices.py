@@ -113,7 +113,8 @@ def extract_values(lista_info_campi):
     colonne = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\S+", header)]
     colonne[-1] = (colonne[-1][0], colonne[-1][1], len(header))  # estendi ultima colonna
 
-    val_re = re.compile(r"[0-9\._A-Za-z]+,[0-9\._A-Za-z]+")
+    # val_re = re.compile(r"[0-9\._A-Za-z]+,[0-9\._A-Za-z]+")
+    val_re = re.compile(r"[\w\.%]+,[\w\.%]+")
 
     tabella = []
     for riga in lista_info_campi[1:]:
@@ -212,3 +213,6 @@ def gestisci_riga_speciale(riga: str):
             row["COMPETENZE"] = norm_after[1]
 
     return row
+
+if __name__ == "__main__":
+    print(extract_pdf())  # Usa il percorso di default o specificane uno tuo
