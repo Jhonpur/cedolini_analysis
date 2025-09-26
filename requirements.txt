@@ -9,3 +9,10 @@ pdfplumber
 notebook
 jupyterlab
 aspose-pdf
+langchain
+langchain-openai
+sentence-transformers
+langchain-community
+langchain-huggingface
+faiss-cpu
+tabulate
