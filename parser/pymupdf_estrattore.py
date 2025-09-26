@@ -6,6 +6,29 @@ import fitz
 import re
 
 
+def convert_to_number(value: str) -> float:
+    """funzione che converte un stringa nel suo corrispondente valore numerico.
+    esempio: "1.679,00€" ==> "1679.00
+    """
+    # Rimuove spazi e simboli di valuta
+    clean_value = value.replace("€", "").strip()
+    
+    # Rimuove il separatore delle migliaia
+    clean_value = clean_value.replace(".", "")
+    
+    # Sostituisce la virgola con il punto (per Python i decimali si scrivono con il ".")
+    clean_value = clean_value.replace(",", ".")
+    
+    # Converte in float
+    return float(clean_value)
+
+    """Esempio
+    valore = "1.679,00€"
+    numero = convert_to_number(valore)
+    print(numero)   # 👉 1679.0 """
+
+
+
 def regex_to_text(pattern: str) -> str:
     """
     Converte un pattern regex in una forma testuale letterale,
@@ -76,7 +99,7 @@ def estrazione_dati_tfr_o_progressivi(righe_estratte: list, indice_lista:int) ->
                 valore = righe_estratte[i+1].strip()    # si guarda la riga successiva
                 if re.match(r"^[\d.,]+$", valore):      # Se la riga successiva è un valore numerico
                     chiave = riga.strip().replace(" ", "_").lower()
-                    dati[chiave] = valore
+                    dati[chiave] = convert_to_number(value = valore)
                 else:                                   # se non è un valore numerico
                     chiave = riga.strip().replace(" ", "_").lower()
                     dati[chiave] = None
@@ -122,7 +145,7 @@ def estrazione_dati_ratei(righe_estratte: list) -> dict:
                 #per la prima riga successiva
                 if re.match(r"^[+-]?\d+(?:[.,]\d+)?$", valore_1):      # Se la prima riga successiva è un valore numerico positivo o neg
                     chiave = riga.strip().replace(" ", "_").lower()
-                    dati[chiave+"."+lista_attributi[0]] = valore_1
+                    dati[chiave+"."+lista_attributi[0]] = convert_to_number(value = valore_1)
                 else:                                   # se non è un valore numerico
                     chiave = riga.strip().replace(" ", "_").lower()
                     dati[chiave+"."+lista_attributi[0]] = None
@@ -130,7 +153,7 @@ def estrazione_dati_ratei(righe_estratte: list) -> dict:
                 #per la seconda riga successiva
                 if re.match(r"^[+-]?\d+(?:[.,]\d+)?$", valore_2):      # Se la prima riga successiva è un valore numerico positivo o neg
                     chiave = riga.strip().replace(" ", "_").lower()
-                    dati[chiave+"."+lista_attributi[1]] = valore_2
+                    dati[chiave+"."+lista_attributi[1]] = convert_to_number(value = valore_2)
                 else:                                   # se non è un valore numerico
                     chiave = riga.strip().replace(" ", "_").lower()
                     dati[chiave+"."+lista_attributi[1]] = None  
@@ -138,7 +161,7 @@ def estrazione_dati_ratei(righe_estratte: list) -> dict:
                 #per la terza  riga successiva
                 if re.match(r"^[+-]?\d+(?:[.,]\d+)?$", valore_3):      # Se la prima riga successiva è un valore numerico positivo o neg
                     chiave = riga.strip().replace(" ", "_").lower()
-                    dati[chiave+"."+lista_attributi[2]] = valore_3
+                    dati[chiave+"."+lista_attributi[2]] = convert_to_number(value = valore_3)
                 else:                                   # se non è un valore numerico
                     chiave = riga.strip().replace(" ", "_").lower()
                     dati[chiave+"."+lista_attributi[2]] = None  

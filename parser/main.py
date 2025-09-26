@@ -12,8 +12,8 @@ path_10 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini
 
 busta_dict = {}
 
-estrattore_pdfplumber(path_3,busta_dict)
-estrattore_pymupdf(path_3,busta_dict)
+estrattore_pdfplumber(path_22,busta_dict)
+estrattore_pymupdf(path_22,busta_dict)
 
 for chiave, valore in busta_dict.items():
     print(f"{chiave}: {valore}")

@@ -92,6 +92,28 @@ BBOXES = {
 }
 
 
+def convert_to_number(value: str) -> float:
+    """funzione che converte un stringa nel suo corrispondente valore numerico.
+    esempio: "1.679,00€" ==> "1679.00
+    """
+    # Rimuove spazi e simboli di valuta
+    clean_value = value.replace("€", "").strip()
+    
+    # Rimuove il separatore delle migliaia
+    clean_value = clean_value.replace(".", "")
+    
+    # Sostituisce la virgola con il punto (per Python i decimali si scrivono con il ".")
+    clean_value = clean_value.replace(",", ".")
+    
+    # Converte in float
+    return float(clean_value)
+
+    """Esempio
+    valore = "1.679,00€"
+    numero = convert_to_number(valore)
+    print(numero)   # 👉 1679.0 """
+
+
 
 #funzione che estrae i dati nella sezione azienda
 def funzione_est_dati_azienda(bbox,pdf) -> dict:
@@ -170,6 +192,7 @@ def funzione_giorni_ore_lavorate(bbox,pdf) -> dict:
             giorno = match.group(1)
             data = match.group(2)
             ore = match.group(3)
+            ore = convert_to_number(value = ore)
             giorno = giorno+" "+data
             lista_ore_lavorate.append((giorno,ore))
         else:  #se non corrisponde , allora significa che c'è solo il senza ore(non si è lavorato quel giorno)
@@ -193,9 +216,9 @@ def funzione_ore_ordinarie(bbox,pdf) -> dict:
     pattern = r"(\d+,\d+)(?=hm)"    
     match = re.search(pattern, lista_info[1])
     if match:
-        dati["ore_ordinarie"] = match.group(1)
+        dati["ore_ordinarie"] =  convert_to_number(value = match.group(1)) #match.group(1) 
     else:
-       dati["ore_ordinarie"] = 0     
+       dati["ore_ordinarie"] = None     
     return dati
 
 #funzione per estrare info nella sezione  codice azienda . nella pagina 2
@@ -475,9 +498,10 @@ def funzione_estr_qta_partime(bbox,pdf) -> dict:
     if len(lista_info) == 1:  
         pattern = re.compile(r"^(.+?)\s+([\d.,]+%)$")  
         match = pattern.match(lista_info[0])
-        dati["qta_part_time"] = match.group(2)
+        dati["percentuale_part_time"] =  float(match.group(2).replace("%",""))
+
     else:   # dato  non presente
-        dati["qta_part_time"] = None
+        dati["percentuale_part_time"] = None
     return dati    
 
 
@@ -494,7 +518,7 @@ def funzione_estr_giorni_detrazioni(bbox,pdf) -> dict:
     for line in text.split('\n'): 
         lista_info.append(line)   # struttura lista : ['Giorni', 'Detrazioni', '31'] o ['Giorni', 'Detrazioni'] se non c'è l'ultimo valore
     if len(lista_info) == 3:
-        dati["giorni_detrazioni"] = lista_info[2]
+        dati["giorni_detrazioni"] = convert_to_number(value = lista_info[2])#lista_info[2]
     else:
         dati["giorni_detrazioni"] = None
     return dati  
@@ -534,7 +558,7 @@ def funzione_estr_netto_mese(bbox,pdf) -> dict:
         lista_info.append(line) #struttura lista : ['TOTALEsCOMPETENZE xxx', 'TOTALEsTRATTENUTE xxx', 'ARROTONDAMENTO xxx', 'NETTOsDELsMESE', 'xxx'] oppure ['TOTALEsCOMPETENZE xxx', 'TOTALEsTRATTENUTE xxx', 'ARROTONDAMENTO xxx', 'NETTOsDELsMESE']
     #print(lista_info)
     if len(lista_info) == 5:
-        dati["netto_al_mese"] = lista_info[4]
+        dati["netto_al_mese"] = convert_to_number(value = lista_info[4])#lista_info[4]
     else:
        dati["netto_al_mese"] = None
 
@@ -542,9 +566,12 @@ def funzione_estr_netto_mese(bbox,pdf) -> dict:
     match_0 = pattern.search(lista_info[0])
     match_1 = pattern.search(lista_info[1])
     match_2 = pattern.search(lista_info[2])
-    dati["totale_competenze"] = match_0.group(2) if match_0 else None
-    dati["totale_trattenute"] = match_1.group(2) if match_1 else None
+    dati["totale_competenze"] = convert_to_number(value =match_0.group(2)) if match_0 else None
+    dati["totale_trattenute"] = convert_to_number(value = match_1.group(2)) if match_1 else None
     dati["arrotondamento"] = match_2.group(2) if match_2 else None
+    if dati["arrotondamento"] != None:
+        dati["arrotondamento"] = float(dati["arrotondamento"].replace(",","."))
+
     return dati
 
 
@@ -562,7 +589,7 @@ def funzione_estr_dati_inps_settimane(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['Settimane', '#'] oppure ['Settimane'] se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 2:
-        dati["inps_settimane"] = lista_info[1]
+        dati["inps_settimane"] =  convert_to_number(value = lista_info[1]) #lista_info[1]
     else:
         dati["inps_settimane"] = None   
     return dati    
@@ -582,7 +609,7 @@ def funzione_estr_dati_inps_giorni(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['INPS', 'Giorni', '##'] oppure ['INPS', 'Giorni'] se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 3:
-        dati["inps_giorni"] = lista_info[2]
+        dati["inps_giorni"] = convert_to_number(value = lista_info[2])#lista_info[2]
     else:
         dati["inps_giorni"] = None        
     return dati    
@@ -602,7 +629,7 @@ def funzione_estr_dati_inps_ore(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['Ore', '#'] oppure ['Ore']se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 2:
-        dati["inps_ore"] = lista_info[1]
+        dati["inps_ore"] = convert_to_number(value = lista_info[1])#lista_info[1]
     else:
         dati["inps_ore"] = None         
     return dati    
@@ -621,7 +648,7 @@ def funzione_estr_dati_minimale_giorni(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['MINIM', 'Giorni', '#'] oppure ['MINIM', 'Giorni']se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 3:
-        dati["minimale_giorni"] = lista_info[2]
+        dati["minimale_giorni"] = convert_to_number(value = lista_info[2])#lista_info[2]
     else:
         dati["minimale_giorni"] = None     
     return dati   
@@ -641,7 +668,7 @@ def funzione_estr_dati_minimale_ore(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['MALE', 'Ore', '#'] oppure ['MALE', 'Ore']se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 3:
-        dati["minimale_ore"] = lista_info[2]
+        dati["minimale_ore"] = convert_to_number(value = lista_info[2])#lista_info[2]
     else:
         dati["minimale_ore"] = None    
     return dati            
@@ -661,7 +688,7 @@ def funzione_estr_dati_lavorato_giorni(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['Giorni', '#'] oppure ['Giorni'] se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 2:
-        dati["lavorato_giorni"] = lista_info[1]
+        dati["lavorato_giorni"] = convert_to_number(value = lista_info[1])#lista_info[1]
     else:
         dati["lavorato_giorni"] = None        
     return dati     
@@ -681,7 +708,7 @@ def funzione_estr_dati_lavorato_ore_ordinarie(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['LAVORATO', 'Oreordinarie', '###'] oppure ['LAVORATO', 'Oreordinarie'] se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 3:
-        dati["lavorato_ore_ordinarie"] = lista_info[2]
+        dati["lavorato_ore_ordinarie"] = convert_to_number(value = lista_info[2])#lista_info[2]
     else:
         dati["lavorato_ore_ordinarie"] = None        
     return dati    
@@ -701,7 +728,7 @@ def funzione_estr_dati_lavorato_ore_straordinarie(bbox,pdf) -> dict:
         lista_info.append(line)   #struttur lista : ['Orestraordinarie', '##'] oppure ['Orestraordinarie'] se il dato non c'è
     #print(lista_info)
     if len(lista_info) == 2:
-        dati["lavorato_ore_straordinarie"] = lista_info[1]
+        dati["lavorato_ore_straordinarie"] = convert_to_number(value = lista_info[1])#lista_info[1]
     else:
         dati["lavorato_ore_straordinarie"] = None       
     return dati      
@@ -725,7 +752,7 @@ def funzione_estr_elementi_retributivi_per_colonna(bbox,pdf) -> dict:
         for i in range(0, len(lista_info) - 1, 2):
             chiave = lista_info[i].lower().replace(" ","_")
             #dati[f"{lista_info[i].lower().replace(" ","_")}"] = lista_info[i+1]
-            dati[chiave] = lista_info[i+1]
+            dati[chiave] = convert_to_number(value = lista_info[i+1])#lista_info[i+1]
     return dati    
 
 
