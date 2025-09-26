@@ -155,4 +155,5 @@ esempio di output:
 ## Note
 Questo modulo si occupa solo del parsing: riceve PDF testuali e produce un dizionario con i dati estratti.
 La validazione, gestione e utilizzo di questi dati è delegata ad altre parti del progetto.
+nel file "suddivisione_busta_paga" viene riportato la divisione del file in zone che è stato usato nel progetto
 
