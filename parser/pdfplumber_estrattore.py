@@ -770,7 +770,7 @@ def funzione_estr_elementi_retributivi_per_colonna(bbox,pdf) -> dict:
     return dati    
 
 
-
+#funzione princilae per l'estrazione
 def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
     """
    questa funziona rappresenta l'estrattore con pdfplumber.
@@ -785,7 +785,7 @@ def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
         
           busta_dict["info_azienda"].update(funzione_est_dati_azienda(BBOXES["azienda"], pdf))
           busta_dict["info_azienda"].update(funzione_est_cod_azienda(BBOXES["codice_azienda"], pdf))
-          # busta_dict["info_azienda"].update(funzione_est_indirizzo(BBOXES["indirizzo"], pdf))  # se vuoi includerlo
+          # busta_dict["info_azienda"].update(funzione_est_indirizzo(BBOXES["indirizzo"], pdf))  #per non ripeter il nome dell'azienda
           busta_dict["info_azienda"].update(funzione_est_cod_fisc_azienda(BBOXES["cod_fiscale"], pdf))
           busta_dict["info_azienda"].update(funzione_est_filiale_dipendenza(BBOXES["filliale/dipendenza"], pdf))
         
@@ -794,7 +794,7 @@ def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
           busta_dict["info_dipendente"] = {}
           busta_dict["info_dipendente"].update(funzione_est_info_agg(BBOXES["info_aggiuntive"], pdf))
           busta_dict["info_dipendente"].update(funzione_est_codice_dip(BBOXES["codice_dipendente"], pdf))
-            # busta_dict["info_dipendente"].update(funzione_est_cognome_nome(BBOXES["cognome_e_nome"], pdf))  # se vuoi includerlo
+            # busta_dict["info_dipendente"].update(funzione_est_cognome_nome(BBOXES["cognome_e_nome"], pdf))# per non ripetere le info del dipendente
           busta_dict["info_dipendente"].update(funzione_est_codice_fiscale(BBOXES["codice_fiscale"], pdf))
           busta_dict["info_dipendente"].update(funzione_estr_matricola(BBOXES["matricola"], pdf))
           busta_dict["info_dipendente"].update(funzione_est_data_nascita(BBOXES["data_di_nascita"], pdf))

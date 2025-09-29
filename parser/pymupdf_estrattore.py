@@ -177,7 +177,7 @@ def estrazione_dati_ratei(righe_estratte: list) -> dict:
 
 
 
-
+#funzione principale per l'estrazione 
 def estrattore_pymupdf(path, busta_dict: dict) -> dict:
     """
    questa funziona rappresenta l'estrattore con pymupdf. estrae tutte le voci che si posso estrare senza problemi con pymupdf.
