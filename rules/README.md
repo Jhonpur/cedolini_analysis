@@ -21,9 +21,7 @@ Punti = Pixel / Risoluzione. Se la risoluzione = 150, Coordinate in punti = coor
 # 4 Database Vettoriale
 - i vettori creati devono essere archiviati e indicizzati per consentire una ricerca rapida
 
-# 5 Query
-
-# 6 Modello LLM
+# 5 Modello LLM + Query
 - Ollama è uno strumento che permette di eseguire LLM di grande dimensioni direttamente su pc.
 1) scaricare ed instalalre Ollama dal sito ufficiale
 2) ollama run llama3
