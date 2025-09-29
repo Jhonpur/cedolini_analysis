@@ -12,7 +12,7 @@ Il risultato finale è un unico **DataFrame Pandas** facile da analizzare e util
 
 Il file è organizzato in diverse funzioni, ognuna con un compito specifico, garantendo modularità e chiarezza.
 
-### 1. `extract_pdf(path_cedolino, bbox)` - *Funzione Principale*
+### 1. `extract_pdf(path_cedolino, bbox)` 
 
 Coordina l'intero processo di estrazione, pulizia e strutturazione dei dati.
 
@@ -58,6 +58,24 @@ Estrae e tabula i valori numerici. Identifica le posizioni delle colonne (`IMPOR
 Gestisce righe che non seguono lo schema regolare, come:
 * **"Residuo"**: Assegna i valori a `RIFERIMENTO` e `TRATTENUTE`.
 * **"Voce Tariffa"**: Riconosce il codice e assegna i valori a tutte le colonne numeriche.
+
+
+### 7. `extract_voci_variabili(path, busta_dict)` - *Funzione Principale*
+
+coordina l'estrazione e mette i dati nel formato desiderato nel dizionario che rappresenta la busta paga.
+
+| Parametro | Descrizione | Default |
+| :--- | :--- | :--- |
+| `path` | Percorso del file PDF da analizzare.
+| `busta_dict` | rappresenta la busta pagha in formato di dizionario.  
+
+**Procedura:**
+
+1.  chiama la funzione extract_pdf per ottenere il dataframe corrispondente alle voci variabili del documento.
+2.  itera sulle righe del dataframe per riga e per ogni riga aggiunge i suoi campi individualmente in un dizionario
+3.  aggiunge il dizionario nella lista delle voci variabili
+
+
 
 ---
 
