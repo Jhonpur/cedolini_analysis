@@ -4,13 +4,13 @@ from extract_voices import extract_voci_variabili
 import json 
 
 
-path_3 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 03 - mese 01.2025_clean.pdf"
-path_5 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 05 - mese 01.2025_clean.pdf"
-path_22 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 22 - mese 01.2025_clean.pdf"
+path_3 = r"..\buste_paghe\Azienda 200 dip 03 - mese 01.2025_clean.pdf"
+path_5 = r"..\buste_paghe\Azienda 200 dip 05 - mese 01.2025_clean.pdf"
+path_22 = r"..\buste_paghe\Azienda 200 dip 22 - mese 01.2025_clean.pdf"
 
 #non funzionano perche sono immagini 
-path_6 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 06 - mese 01.2025_clean.pdf"
-path_10 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 10 - mese 01.2025_clean.pdf"
+path_6 = r"..\buste_paghe\Azienda 200 dip 06 - mese 01.2025_clean.pdf"
+path_10 = r"..\buste_paghe\Azienda 200 dip 10 - mese 01.2025_clean.pdf"
 
 busta_dict = {}
 
