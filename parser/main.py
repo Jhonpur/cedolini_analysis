@@ -17,11 +17,11 @@ busta_dict = {}
 #per fare l'estrazione completa , si deve chiamare tutti e tre funzioni in questo ordine preciso :
 
 #1
-estrattore_pdfplumber(path_22,busta_dict)
+estrattore_pdfplumber(path_3,busta_dict)
 #2
-estrattore_pymupdf(path_22,busta_dict)
+estrattore_pymupdf(path_3,busta_dict)
 #3
-extract_voci_variabili(path_22, busta_dict)
+extract_voci_variabili(path_3, busta_dict)
 
 for chiave, valore in busta_dict.items():
     print(f"{chiave}: {valore}")
