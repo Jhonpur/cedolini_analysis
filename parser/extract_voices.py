@@ -2,9 +2,13 @@ import pdfplumber
 import re
 import pandas as pd
 
-def extract_pdf(path_cedolino=r"dataset/cedolini/cleaned/Azienda 200 dip 22 - mese 01.2025_clean.pdf", bbox=(36, 270, 590, 600)):
+
+#versione che lavora solo su una pagina
+"""def extract_pdf(path_cedolino=r"dataset/cedolini/cleaned/Azienda 200 dip 22 - mese 01.2025_clean.pdf", bbox=(36, 270, 590, 600)):
     
     with pdfplumber.open(path_cedolino) as pdf:
+        num_pagine = len(pdf.pages)
+        
         page = pdf.pages[1]
         crop = page.crop(bbox=bbox) #solo la parte voce variabili
         text = crop.extract_text(layout=True, keep_blank_chars=True, x_tolerance=1)
@@ -30,7 +34,75 @@ def extract_pdf(path_cedolino=r"dataset/cedolini/cleaned/Azienda 200 dip 22 - me
 
         result = pd.concat([codes_descriptions, attributes], axis=1)
 
-    return result
+    return result """
+
+
+#versione che lavora su tutte le pagine dalla seconda fino all'ultima 
+def extract_pdf(path_cedolino=r"dataset/cedolini/cleaned/Azienda 200 dip 22 - mese 01.2025_clean.pdf", bbox=(36, 270, 590, 600)):
+    
+    all_results = [] # lista per accumulare DataFrame delle varie pagine
+
+    with pdfplumber.open(path_cedolino) as pdf:
+        num_pagine = len(pdf.pages)
+        
+        #ciclo dalla seconda pagina( indice 1) fino all'ultima
+        for i in range(1,num_pagine):
+            page = pdf.pages[i]
+            crop = page.crop(bbox=bbox) #solo la parte voce variabili
+            text = crop.extract_text(layout=True, keep_blank_chars=True, x_tolerance=1)
+            lista_info = []
+            for line in text.split('\n'):
+                    lista_info.append(line)
+
+
+            lista_info = [riga for riga in lista_info if riga.strip() != ""]
+
+            if len(lista_info) < 2:
+                continue  # se la pagina è vuota o strana, salta
+
+            del lista_info[0]   # elimino la prima riga che non serve
+
+            lista_info_campi = lista_info.copy()
+
+            del lista_info[0]   # elimino la riga dei campi che in questa lista non serve
+
+            lista_info = clean_list(lista_info)
+            lista_info_campi = clean_list(lista_info_campi, campi=True)
+
+            # vengono passate due liste con la stessa lunghezza, vengono ritornati dei dataframe con i campi
+            codes_descriptions = extract_code_descriptions(lista_info)
+            attributes = extract_values(lista_info_campi)
+
+            result = pd.concat([codes_descriptions, attributes], axis=1)
+            
+            all_results.append(result)
+
+        if all_results:
+            final_df = pd.concat(all_results, ignore_index = True)    
+        else:
+            final_df = pd.DataFrame()    
+
+    return final_df
+
+
+
+#funzione per estrazione delle voci variabili 
+def extract_voci_variabili(path, busta_dict):
+    df = extract_pdf(path)   # ottengo il dataframe delle voci variabili del cedolino.
+    busta_dict["voci_variabili"] = []
+
+    for row in df.itertuples():
+        dict = {}
+        dict["codice"] = row.CODICE
+        dict["descrizione"] = row.DESCRIZIONE
+        dict["importo_base"] = row.IMPORTOsBASE 
+        dict["riferimento"] = row.RIFERIMENTO
+        dict["trattenute"] = row.TRATTENUTE
+        dict["competenze"] = row.COMPETENZE
+        busta_dict["voci_variabili"].append(dict)
+
+
+
 
 def clean_string(s: str, campo=False) -> str:
 
@@ -213,6 +285,3 @@ def gestisci_riga_speciale(riga: str):
             row["COMPETENZE"] = norm_after[1]
 
     return row
-
-if __name__ == "__main__":
-    print(extract_pdf())  # Usa il percorso di default o specificane uno tuo
