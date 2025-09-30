@@ -2,6 +2,7 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from typing import List
 from parser.pymupdf_estrattore import estrattore_pymupdf
 from parser.pdfplumber_estrattore import estrattore_pdfplumber
+from parser.extract_voices import extract_voci_variabili
 from parser.hashing import anonymize_dict
 import shutil
 import fitz
@@ -30,6 +31,7 @@ async def secure_upload(uploaded_file: UploadFile = File(...)):
         # Estrazione con pdfplumber e pymupdf usando il path temp
         dati_pdfplumber = estrattore_pdfplumber(tmp_path, busta_dict)
         dati_pymupdf = estrattore_pymupdf(tmp_path, busta_dict)
+        dati_voci_variabili = extract_voci_variabili(tmp_path, busta_dict)
 
     except Exception as e:
         print("ERRORE", e)
