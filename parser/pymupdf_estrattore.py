@@ -177,7 +177,7 @@ def estrazione_dati_ratei(righe_estratte: list) -> dict:
 
 
 
-
+#funzione principale per l'estrazione 
 def estrattore_pymupdf(path, busta_dict: dict) -> dict:
     """
    questa funziona rappresenta l'estrattore con pymupdf. estrae tutte le voci che si posso estrare senza problemi con pymupdf.
@@ -189,6 +189,6 @@ def estrattore_pymupdf(path, busta_dict: dict) -> dict:
     righe_estratte = estrazione_testo(path)
 
     #aggiungo la sezione al dizionario della busta paga
-    busta_dict["progressivi"] = list(estrazione_dati_tfr_o_progressivi(righe_estratte, indice_lista = 0).items()) # dizionario verra convertito in lista 
-    busta_dict["tfr"] = list(estrazione_dati_tfr_o_progressivi(righe_estratte, indice_lista = 1).items())
-    busta_dict["ratei"] = list(estrazione_dati_ratei(righe_estratte).items())
+    busta_dict["progressivi"] = estrazione_dati_tfr_o_progressivi(righe_estratte, indice_lista = 0) 
+    busta_dict["tfr"] = estrazione_dati_tfr_o_progressivi(righe_estratte, indice_lista = 1)
+    busta_dict["ratei"] = estrazione_dati_ratei(righe_estratte)
