@@ -1,21 +1,21 @@
 {
     "info_azienda": {
-        "nome_azienda": "G. MARIANI SRL",
-        "indirizzo_azienda": "VIA VITTORIO EMANUELE 6, 20900 MONZA (MB)",
+        "nome_azienda": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
+        "indirizzo_azienda": "1e71dcc67aec80b5dc9e27a30e098f5934dfaf0e6e196e478167442a3a3f1d28",
         "codice_azienda": "000200",
-        "ragione_sociale": "G. MARIANI SRL",
-        "codice_fiscale_azienda": "03672240151",
-        "posizione_inps": "4932021881/01",
-        "p.a.t. inail": "025054178/60",
+        "ragione_sociale": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
+        "codice_fiscale_azienda": "60701b1b208b8d6ec664ba4bcdfbab4089e0f07eeda8c950a4deafb6a9a6254c",
+        "posizione_inps": "06d9571d540365311e7d81cc893374ef55e4b034dc49874708ce8fb70edc55b3",
+        "p.a.t. inail": "82c88a00f6d4899dbd4f6aea4d4db97eca81ba7d13f63a15e6c640fb727b72da",
         "filliale": "0000000001 , monza"
     },
     "info_dipendente": {
-        "nome_e_cognome_dip": "CRIVELLARO RAFFAELLA",
-        "indirizzo_dipendente": "VIA NILDE JOTTI 2/A, 21010 CARDANO AL CAMPO (VA)",
+        "nome_e_cognome_dip": "d75cceb750fab25fa24af0cd3d60b39ed61e7dc91cf527a604218d42c6168bb0",
+        "indirizzo_dipendente": "1ffcd9fc47e390e363420fb06d8bae4600ab98d52c9731e655b627f708fdd3f4",
         "codice_dipendente": "0000005",
-        "codice_fiscale_dipendente": "CRVRFL67M47L872U",
+        "codice_fiscale_dipendente": "d2fba7ca9e57c8cf08258ca53b5eeb8d3966fb8f20212abc3fcbb3e055459f14",
         "matricola": null,
-        "data_di_nascita": "07-08-1967"
+        "data_di_nascita": "c7f2b20b28abd0d77e1e749733ec722ab7bd716b8781d9de38050eaa4a0c7611"
     },
     "elementi_della_retribuzione": {
         "paga_base": 1378.78,
@@ -214,17 +214,17 @@
         {
             "codice": "Z00010",
             "descrizione": "Anticipo Retribuzione",
-            "importo_base": "24,83304",
+            "importo_base": 24.83304,
             "riferimento": "84,00000_ORE",
             "trattenute": null,
-            "competenze": "2.085,98"
+            "competenze": 2085.98
         },
         {
             "codice": "Z00015",
             "descrizione": "Recupero Anticipo MP",
             "importo_base": null,
             "riferimento": null,
-            "trattenute": "1.825,33",
+            "trattenute": 1825.33,
             "competenze": null
         },
         {
@@ -232,24 +232,24 @@
             "descrizione": "Recupero Anticipo Fest. MP",
             "importo_base": null,
             "riferimento": null,
-            "trattenute": "140,41",
+            "trattenute": 140.41,
             "competenze": null
         },
         {
             "codice": "Z00020",
             "descrizione": "Retribuzione Ordinaria MP",
-            "importo_base": "21,73012",
+            "importo_base": 21.73012,
             "riferimento": "84,00000_ORE",
             "trattenute": null,
-            "competenze": "1.825,33"
+            "competenze": 1825.33
         },
         {
             "codice": "Z01139",
             "descrizione": "Festivita' non godute MP",
-            "importo_base": "140,41000",
+            "importo_base": 140.41,
             "riferimento": "1,00000_GG",
             "trattenute": null,
-            "competenze": "140,41"
+            "competenze": 140.41
         },
         {
             "codice": "ZP0101",
@@ -264,7 +264,7 @@
             "descrizione": "Arrotond. mese pr.",
             "importo_base": null,
             "riferimento": null,
-            "trattenute": "0,54",
+            "trattenute": 0.54,
             "competenze": null
         },
         {
@@ -272,37 +272,37 @@
             "descrizione": "Contributo Fondo EST",
             "importo_base": null,
             "riferimento": null,
-            "trattenute": "2,00",
+            "trattenute": 2.0,
             "competenze": null
         },
         {
             "codice": "Z00000",
             "descrizione": "Contributo IVS",
-            "importo_base": "2.086,00",
+            "importo_base": 2086.0,
             "riferimento": "9,19000_%",
-            "trattenute": "191,70",
+            "trattenute": 191.7,
             "competenze": null
         },
         {
             "codice": "Z00054",
             "descrizione": "FIS D.Lgs.148/2015 fino 15 dip",
-            "importo_base": "2.086,00",
+            "importo_base": 2086.0,
             "riferimento": "0,26667_%",
-            "trattenute": "5,56",
+            "trattenute": 5.56,
             "competenze": null
         },
         {
             "codice": "003041",
             "descrizione": "Ente Bilaterale Commercio",
-            "importo_base": "953,34",
+            "importo_base": 953.34,
             "riferimento": "0,05000_%",
-            "trattenute": "0,48",
+            "trattenute": 0.48,
             "competenze": null
         },
         {
             "codice": "F02000",
             "descrizione": "Imponibile IRPEF",
-            "importo_base": "1.886,72",
+            "importo_base": 1886.72,
             "riferimento": null,
             "trattenute": null,
             "competenze": null
@@ -310,7 +310,7 @@
         {
             "codice": "F02010",
             "descrizione": "IRPEF lorda",
-            "importo_base": "433,95",
+            "importo_base": 433.95,
             "riferimento": null,
             "trattenute": null,
             "competenze": null
@@ -318,7 +318,7 @@
         {
             "codice": "F02500",
             "descrizione": "Detrazioni lav.dip.",
-            "importo_base": "180,06",
+            "importo_base": 180.06,
             "riferimento": null,
             "trattenute": null,
             "competenze": null
@@ -326,7 +326,7 @@
         {
             "codice": "F02801",
             "descrizione": "Ulteriore detrazione L.207/24",
-            "importo_base": "384,93",
+            "importo_base": 384.93,
             "riferimento": null,
             "trattenute": null,
             "competenze": null
@@ -335,22 +335,22 @@
             "codice": "F09110",
             "descrizione": "Addizionale regionale 2024 LOMBARDIA Residuo",
             "importo_base": null,
-            "riferimento": "299.36",
-            "trattenute": "29.94",
+            "riferimento": 299.36,
+            "trattenute": 29.94,
             "competenze": null
         },
         {
             "codice": "F09130",
             "descrizione": "Addizionale comunale 2024 CARDANO AL CAMPO Residuo",
             "importo_base": null,
-            "riferimento": "118.13",
-            "trattenute": "11.81",
+            "riferimento": 118.13,
+            "trattenute": 11.81,
             "competenze": null
         },
         {
             "codice": null,
             "descrizione": "Retribuzione utile T.F.R.",
-            "importo_base": "2.226,39",
+            "importo_base": 2226.39,
             "riferimento": null,
             "trattenute": null,
             "competenze": null
@@ -358,7 +358,7 @@
         {
             "codice": null,
             "descrizione": "Quota T.F.R.",
-            "importo_base": "154,49",
+            "importo_base": 154.49,
             "riferimento": null,
             "trattenute": null,
             "competenze": null
@@ -366,9 +366,9 @@
         {
             "codice": null,
             "descrizione": "Imp. INAIL",
-            "importo_base": "957.00",
+            "importo_base": 957.0,
             "riferimento": "Voce Tariffa 0722",
-            "trattenute": "3.67",
+            "trattenute": 3.67,
             "competenze": null
         }
     ]
