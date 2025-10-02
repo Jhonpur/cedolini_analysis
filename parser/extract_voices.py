@@ -85,6 +85,42 @@ def extract_pdf(path_cedolino=r"dataset/cedolini/cleaned/Azienda 200 dip 22 - me
     return final_df
 
 
+# def to_float(val):
+#     if val is None:
+#         return None
+#     s = str(val).strip()
+#     if re.search(r"[a-zA-Z]", s):
+#         return s
+#     # più di un punto e nessuna virgola
+#     if s.count(".") > 1 and "," not in s:
+#         parts = s.split(".")
+#         s = "".join(parts[:-1]) + "." + parts[-1]
+#     try:
+#         return float(s.replace(",", "."))
+#     except ValueError:
+#         return s
+
+def to_float(val):
+    if val is None:
+        return None
+    s = str(val).strip()
+    if re.search(r"[a-zA-Z]", s):
+        return s
+    # controllo se c'è più di un punto
+    if s.count(".") > 1 and "," not in s:
+        # si lascia solo l'ultimo . (che è per il decimale)
+        parts = s.split(".")
+        s = "".join(parts[:-1]) + "." + parts[-1]
+    # conversione
+    try:
+        return float(s)
+    except ValueError:
+        # converte la versione italiana (punto migliaia, virgola decimale)
+        s2 = s.replace(".", "").replace(",", ".")
+        try:
+            return float(s2)
+        except ValueError:
+            return s
 
 #funzione per estrazione delle voci variabili 
 def extract_voci_variabili(path, busta_dict):
@@ -95,10 +131,10 @@ def extract_voci_variabili(path, busta_dict):
         dict = {}
         dict["codice"] = row.CODICE
         dict["descrizione"] = row.DESCRIZIONE
-        dict["importo_base"] = row.IMPORTOsBASE 
-        dict["riferimento"] = row.RIFERIMENTO
-        dict["trattenute"] = row.TRATTENUTE
-        dict["competenze"] = row.COMPETENZE
+        dict["importo_base"] = to_float(row.IMPORTOsBASE) # qui converto in float
+        dict["riferimento"] = to_float(row.RIFERIMENTO)
+        dict["trattenute"] = to_float(row.TRATTENUTE)
+        dict["competenze"] = to_float(row.COMPETENZE)
         busta_dict["voci_variabili"].append(dict)
 
 
@@ -238,7 +274,7 @@ def gestisci_riga_speciale(riga: str):
         "COMPETENZE": None,
     }
 
-    num_pattern = re.compile(r"\d+(?:[.,_]\d+)?")
+    num_pattern = re.compile(r"\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?")
 
     # --- Caso 1: Residuo ---
     if "Residuo" in riga:

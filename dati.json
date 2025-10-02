@@ -1,0 +1,397 @@
+{
+    "info_azienda": {
+        "nome_azienda": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
+        "indirizzo_azienda": "1e71dcc67aec80b5dc9e27a30e098f5934dfaf0e6e196e478167442a3a3f1d28",
+        "codice_azienda": "000200",
+        "ragione_sociale": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
+        "codice_fiscale_azienda": "60701b1b208b8d6ec664ba4bcdfbab4089e0f07eeda8c950a4deafb6a9a6254c",
+        "posizione_inps": "06d9571d540365311e7d81cc893374ef55e4b034dc49874708ce8fb70edc55b3",
+        "p.a.t. inail": "82c88a00f6d4899dbd4f6aea4d4db97eca81ba7d13f63a15e6c640fb727b72da",
+        "filliale": "0000000001 , monza"
+    },
+    "info_dipendente": {
+        "nome_e_cognome_dip": "f87091adc9508dc102bbb321a7f55841aacc6eadf108b70035683902c8959305",
+        "indirizzo_dipendente": "652d35d391fa9ad0ee2c7ce16680f0456c9a8844d8247516f81fbc65d5dd4a4c",
+        "codice_dipendente": "0000022",
+        "codice_fiscale_dipendente": "668b0405c45282417962dffa5e082aec0d8df212040b32f01d2ea40d4cb7effe",
+        "matricola": null,
+        "data_di_nascita": "17779a782043050b7f2427b826dbd276bb5ae0a6aa309d634a3e69a060dc6571"
+    },
+    "elementi_della_retribuzione": {
+        "paga_base": 1192.46,
+        "conting.": 524.22,
+        "3'elemen.": 11.36,
+        "sup.ass.": 1845.29,
+        "totale": 3573.33
+    },
+    "inps": {
+        "inps_settimane": 4.0,
+        "inps_giorni": 26.0,
+        "inps_ore": 95.0
+    },
+    "minimale": {
+        "minimale_giorni": null,
+        "minimale_ore": 95.0
+    },
+    "lavorato": {
+        "lavorato_giorni": 15.0,
+        "lavorato_ore_ordinarie": 75.0,
+        "lavorato_ore_straordinarie": null
+    },
+    "lista_gorni_ore_lavorate": [
+        [
+            "domenica 1",
+            0
+        ],
+        [
+            "lunedi 2",
+            0
+        ],
+        [
+            "martedi 3",
+            5.0
+        ],
+        [
+            "mercoledi 4",
+            5.0
+        ],
+        [
+            "giovedi 5",
+            5.0
+        ],
+        [
+            "venerdi 6",
+            5.0
+        ],
+        [
+            "sabato 7",
+            0
+        ],
+        [
+            "domenica 8",
+            0
+        ],
+        [
+            "lunedi 9",
+            0
+        ],
+        [
+            "martedi 10",
+            5.0
+        ],
+        [
+            "mercoledi 11",
+            5.0
+        ],
+        [
+            "giovedi 12",
+            5.0
+        ],
+        [
+            "venerdi 13",
+            5.0
+        ],
+        [
+            "sabato 14",
+            0
+        ],
+        [
+            "domenica 15",
+            0
+        ],
+        [
+            "lunedi 16",
+            0
+        ],
+        [
+            "martedi 17",
+            5.0
+        ],
+        [
+            "mercoledi 18",
+            5.0
+        ],
+        [
+            "giovedi 19",
+            5.0
+        ],
+        [
+            "venerdi 20",
+            5.0
+        ],
+        [
+            "sabato 21",
+            0
+        ],
+        [
+            "domenica 22",
+            0
+        ],
+        [
+            "lunedi 23",
+            0
+        ],
+        [
+            "martedi 24",
+            5.0
+        ],
+        [
+            "mercoledi 25",
+            0
+        ],
+        [
+            "giovedi 26",
+            0
+        ],
+        [
+            "venerdi 27",
+            5.0
+        ],
+        [
+            "sabato 28",
+            0
+        ],
+        [
+            "domenica 29",
+            0
+        ],
+        [
+            "lunedi 30",
+            0
+        ],
+        [
+            "martedi 31",
+            5.0
+        ]
+    ],
+    "ore_ordinarie": 75.0,
+    "periodo_riferimento": "Dicembre 2024",
+    "tipo_lavoro": "Lavoro dipendente",
+    "periodo_di_retribuzione": "Gennaio 2025",
+    "variabi_di": "12/2024",
+    "data_di_assunzione": "23-05-2023",
+    "data_cessazione": null,
+    "IMP": null,
+    "tipo_livello": "Livello 4",
+    "percentuale_part_time": 50.0,
+    "giorni_detrazioni": 31.0,
+    "prossimo_scatto": "6-2026",
+    "netto_al_mese": 1000.0,
+    "totale_competenze": 3698.62,
+    "totale_trattenute": 2699.58,
+    "arrotondamento": 0.96,
+    "centro_di_costo": null,
+    "tipo_costo": null,
+    "ragg.app": null,
+    "progressivi": {
+        "imp._inps": 1787.0,
+        "imp._inail": 810.0,
+        "imp._irpef": 1067.66,
+        "irpef_pagata": 579.52
+    },
+    "tfr": {
+        "f.do_31/12": null,
+        "rivalutaz.": null,
+        "imp.rival.": null,
+        "quota_anno": 128.5,
+        "tfr_a_fondi": 128.5,
+        "anticipi": null
+    },
+    "ratei": {
+        "ferie.residuo_AP": -49.3,
+        "ferie.Maturato": 7.0,
+        "ferie.Saldo": -42.3,
+        "perm.ex-fs.residuo_AP": -0.61667,
+        "perm.ex-fs.Maturato": 1.33333,
+        "perm.ex-fs.Saldo": 0.71666,
+        "permessi.residuo_AP": null,
+        "permessi.Maturato": null,
+        "permessi.Saldo": null
+    },
+    "voci_variabili": [
+        {
+            "codice": "Z00010",
+            "descrizione": "Anticipo Retribuzione",
+            "importo_base": 21.26982,
+            "riferimento": "84,00000_ORE",
+            "trattenute": null,
+            "competenze": 1786.66
+        },
+        {
+            "codice": "Z00015",
+            "descrizione": "Recupero Anticipo MP",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": 1786.66,
+            "competenze": null
+        },
+        {
+            "codice": "Z00016",
+            "descrizione": "Recupero Anticipo Fest. MP",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": 68.72,
+            "competenze": null
+        },
+        {
+            "codice": "Z00020",
+            "descrizione": "Retribuzione Ordinaria MP",
+            "importo_base": 21.26982,
+            "riferimento": "84,00000_ORE",
+            "trattenute": null,
+            "competenze": 1786.66
+        },
+        {
+            "codice": "Z01139",
+            "descrizione": "Festivita' non godute MP",
+            "importo_base": 68.71788,
+            "riferimento": "1,00000_GG",
+            "trattenute": null,
+            "competenze": 68.72
+        },
+        {
+            "codice": "ZP0101",
+            "descrizione": "Festivita'goduta MP",
+            "importo_base": null,
+            "riferimento": "10,00000_ORE",
+            "trattenute": null,
+            "competenze": null
+        },
+        {
+            "codice": "ZP9960",
+            "descrizione": "Arrotond. mese pr.",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": 0.07,
+            "competenze": null
+        },
+        {
+            "codice": "005061",
+            "descrizione": "TFR a fondo Allianz",
+            "importo_base": 128.5,
+            "riferimento": "100,00000_%",
+            "trattenute": 128.5,
+            "competenze": null
+        },
+        {
+            "codice": "Z31000",
+            "descrizione": "Contributo Fondo EST",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": 2.0,
+            "competenze": null
+        },
+        {
+            "codice": "Z00000",
+            "descrizione": "Contributo IVS",
+            "importo_base": 1787.0,
+            "riferimento": "9,19000_%",
+            "trattenute": 164.23,
+            "competenze": null
+        },
+        {
+            "codice": "Z00054",
+            "descrizione": "FIS D.Lgs.148/2015 fino 15 dip",
+            "importo_base": 1787.0,
+            "riferimento": "0,26667_%",
+            "trattenute": 4.77,
+            "competenze": null
+        },
+        {
+            "codice": "003041",
+            "descrizione": "Ente Bilaterale Commercio",
+            "importo_base": 858.34,
+            "riferimento": "0,05000_%",
+            "trattenute": 0.43,
+            "competenze": null
+        },
+        {
+            "codice": "Z20100",
+            "descrizione": "Contr. base FONDO MARIO NEGRI",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": 48.0,
+            "competenze": null
+        },
+        {
+            "codice": "F02000",
+            "descrizione": "Imponibile IRPEF",
+            "importo_base": 1067.66,
+            "riferimento": null,
+            "trattenute": null,
+            "competenze": null
+        },
+        {
+            "codice": "F02010",
+            "descrizione": "IRPEF lorda",
+            "importo_base": 745.56,
+            "riferimento": null,
+            "trattenute": null,
+            "competenze": null
+        },
+        {
+            "codice": "F02500",
+            "descrizione": "Detrazioni lav.dip.",
+            "importo_base": 166.04,
+            "riferimento": null,
+            "trattenute": null,
+            "competenze": null
+        },
+        {
+            "codice": "F02703",
+            "descrizione": "Indennità L.207/24",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": null,
+            "competenze": 56.58
+        },
+        {
+            "codice": "F03020",
+            "descrizione": "Ritenute IRPEF",
+            "importo_base": null,
+            "riferimento": null,
+            "trattenute": 579.52,
+            "competenze": null
+        },
+        {
+            "codice": "F09110",
+            "descrizione": "Addizionale regionale 2024 LOMBARDIA Residuo",
+            "importo_base": null,
+            "riferimento": 310.9,
+            "trattenute": 31.09,
+            "competenze": null
+        },
+        {
+            "codice": "F09130",
+            "descrizione": "Addizionale comunale 2024 BIASSONO Residuo",
+            "importo_base": null,
+            "riferimento": 140.89,
+            "trattenute": 14.09,
+            "competenze": null
+        },
+        {
+            "codice": null,
+            "descrizione": "Retribuzione utile T.F.R.",
+            "importo_base": 1855.38,
+            "riferimento": null,
+            "trattenute": null,
+            "competenze": null
+        },
+        {
+            "codice": null,
+            "descrizione": "Quota T.F.R.",
+            "importo_base": 128.5,
+            "riferimento": null,
+            "trattenute": null,
+            "competenze": null
+        },
+        {
+            "codice": null,
+            "descrizione": "Imp. INAIL",
+            "importo_base": 810.0,
+            "riferimento": "Voce Tariffa 0722",
+            "trattenute": 3.11,
+            "competenze": null
+        }
+    ]
+}
