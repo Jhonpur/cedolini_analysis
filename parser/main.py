@@ -1,5 +1,7 @@
 from pymupdf_estrattore import estrattore_pymupdf
 from pdfplumber_estrattore import estrattore_pdfplumber
+from extract_voices import extract_voci_variabili
+import json 
 
 
 path_3 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 03 - mese 01.2025_clean.pdf"
@@ -12,8 +14,19 @@ path_10 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini
 
 busta_dict = {}
 
-estrattore_pdfplumber(path_22,busta_dict)
-estrattore_pymupdf(path_22,busta_dict)
+#per fare l'estrazione completa , si deve chiamare tutti e tre funzioni in questo ordine preciso :
+
+#1
+estrattore_pdfplumber(path_3,busta_dict)
+#2
+estrattore_pymupdf(path_3,busta_dict)
+#3
+extract_voci_variabili(path_3, busta_dict)
 
 for chiave, valore in busta_dict.items():
     print(f"{chiave}: {valore}")
+   
+
+#crea un file json con le info della busta paga 
+with open("dati.json", "w", encoding="utf-8") as f:
+    json.dump(busta_dict, f, ensure_ascii=False, indent=4)

@@ -172,6 +172,17 @@ def funzione_est_periodo_rif(bbox,pdf) -> dict:
 #funzione che estrae dati nella sezione ore lavorate
 def funzione_giorni_ore_lavorate(bbox,pdf) -> dict:
     """riceve come parametri: le coordinate della zona dove andare a fare l'estrazione(bbox), il pdf aperto con pdfplumber(pdf)"""
+    
+    giorni_settimana = {
+        "DO":"domenica",
+        "LU":"lunedi",
+        "MA":"martedi",
+        "ME":"mercoledi",
+        "GI":"giovedi",
+        "VE":"venerdi",
+        "SA":"sabato"
+    }
+
     dati = {}
     page = pdf.pages[0]   # si va nella prima pagina del documento
     crop = page.crop(bbox) #si taglia la pagina e si conserva solo la sezione che ci interessa
@@ -193,10 +204,13 @@ def funzione_giorni_ore_lavorate(bbox,pdf) -> dict:
             data = match.group(2)
             ore = match.group(3)
             ore = convert_to_number(value = ore)
-            giorno = giorno+" "+data
+            giorno = giorni_settimana[giorno]+" "+data
             lista_ore_lavorate.append((giorno,ore))
         else:  #se non corrisponde , allora significa che c'è solo il senza ore(non si è lavorato quel giorno)
-           lista_ore_lavorate.append((i,0))    
+           match = re.match(r"^([A-Za-z]{2})\s*(\d+)", i)
+           lettere = match.group(1)  # "DO"
+           numero = match.group(2)   # "1"
+           lista_ore_lavorate.append(((giorni_settimana[lettere]+" "+numero),0))    
     dati["lista_gorni_ore_lavorate"] =  lista_ore_lavorate  
     return dati   
 
@@ -756,7 +770,7 @@ def funzione_estr_elementi_retributivi_per_colonna(bbox,pdf) -> dict:
     return dati    
 
 
-
+#funzione princilae per l'estrazione
 def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
     """
    questa funziona rappresenta l'estrattore con pdfplumber.
@@ -765,72 +779,73 @@ def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
 
     """
     with pdfplumber.open(path) as pdf:
-        "______________sezione azienda ________________________________________"
-        busta_dict["info_azienda"] = (
-            list(funzione_est_dati_azienda(BBOXES ["azienda"],pdf).items())+
-            list(funzione_est_cod_azienda(BBOXES["codice_azienda"],pdf).items())+
-            #list(funzione_est_indirizzo(BBOXES["indirizzo"],pdf).items())+ per non ripeter l 'indirizzo
-            list(funzione_est_cod_fisc_azienda(BBOXES["cod_fiscale"],pdf).items())+
-            list(funzione_est_filiale_dipendenza(BBOXES["filliale/dipendenza"],pdf).items())
-        )
 
-        "__________________sezione info aggiuntive/personale____________________"
-        busta_dict["info_dipendente"] = (
-            list(funzione_est_info_agg(BBOXES["info_aggiuntive"],pdf).items())
-            +list(funzione_est_codice_dip(BBOXES["codice_dipendente"],pdf).items())
-            #+list(funzione_est_cognome_nome(BBOXES["cognome_e_nome"],pdf).items()) per non ripetere il nome e cognome dipendente
-            +list(funzione_est_codice_fiscale(BBOXES["codice_fiscale"],pdf).items())
-            +list(funzione_estr_matricola(BBOXES["matricola"],pdf).items())
-            +list(funzione_est_data_nascita(BBOXES["data_di_nascita"],pdf).items())
-        )   
-
-        "_________________sezione elementi della retribuzione____________________"
-        busta_dict["elementi_della_retribuzione"] = (
-            list(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_1"],pdf).items())
-            +list(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_2"],pdf).items())
-            +list(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_3"],pdf).items())
-            +list(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_4"],pdf).items())
-            +list(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_5"],pdf).items())
-            +list(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_6"],pdf).items())
-        )    
-
-
-        "___________________sezione inps ______________________________________________________________"
-        busta_dict["inps"] = (
-            list(funzione_estr_dati_inps_settimane(BBOXES["inps_settimane"],pdf).items())
-            +list(funzione_estr_dati_inps_giorni(BBOXES["inps_giorni"],pdf).items())
-            +list(funzione_estr_dati_inps_ore(BBOXES["inps_ore"],pdf).items())
-        )
-     
-        "____________________sezione minimale___________________________________________________________"
-        busta_dict["minimale"] = (
-            list(funzione_estr_dati_minimale_giorni(BBOXES["minimale_giorni"],pdf).items())
-            +list(funzione_estr_dati_minimale_ore(BBOXES["minimale_ore"],pdf).items())
-        )
-
-        "_____________________sezione lavorato___________________________________________________________"
-        busta_dict["lavorato"] = (
-           list(funzione_estr_dati_lavorato_giorni(BBOXES["lavorato_giorni"],pdf).items())
-            +list(funzione_estr_dati_lavorato_ore_ordinarie(BBOXES["lavorato_ore_ordinarie"],pdf).items())
-            +list(funzione_estr_dati_lavorato_ore_straordinarie(BBOXES["lavorato_ore_straordinarie"],pdf).items())
-        )
-
-        "_____________________ sezione giorni e ore lavorato______________________________________________"
-        #busta_dict["giorni_ore_lavorate"] = funzione_giorni_ore_lavorate(BBOXES["giorni_lavorati"],pdf)
-        busta_dict.update(funzione_giorni_ore_lavorate(BBOXES["giorni_lavorati"],pdf)) # si aggiorna busta_dict con i valori del dizionario ottenuto
-
+          "______________sezione azienda ________________________________________"
+          busta_dict["info_azienda"] = {}
         
-        "______________________altri dati__________________________________________________________________"
-        #con update, aggiorno il dizionario busta_dict con i valori del dizionario ritornato dalla funzione.
-        busta_dict.update(funzione_ore_ordinarie(BBOXES["ore_totali"],pdf))
-        busta_dict.update(funzione_est_periodo_rif(BBOXES["periodo_riferimento"],pdf))
-        busta_dict.update(funzione_est_periodo_retrib(BBOXES["periodo_di_retribuzione"],pdf))
-        busta_dict.update(funzione_data_assunzione(BBOXES["data_assunzione"],pdf))
-        busta_dict.update(funzione_estr_data_cessazione(BBOXES["data_cessazione"],pdf))
-        busta_dict.update(funzione_estr_ope_o_imp(BBOXES["ope/imp"],pdf))
-        busta_dict.update(funzione_estr_qta_partime(BBOXES["qta_partime"],pdf))
-        busta_dict.update(funzione_estr_giorni_detrazioni(BBOXES["giorni_detrazioni"],pdf))
-        busta_dict.update(funzione_estr_prossimo_scatto(BBOXES["prossimo_scatto"],pdf))
-        busta_dict.update(funzione_estr_netto_mese(BBOXES["netto_al_mese"],pdf))
-        busta_dict.update(funzione_est_centro_costo(BBOXES["centro_di_costo"],pdf))
+          busta_dict["info_azienda"].update(funzione_est_dati_azienda(BBOXES["azienda"], pdf))
+          busta_dict["info_azienda"].update(funzione_est_cod_azienda(BBOXES["codice_azienda"], pdf))
+          # busta_dict["info_azienda"].update(funzione_est_indirizzo(BBOXES["indirizzo"], pdf))  #per non ripeter il nome dell'azienda
+          busta_dict["info_azienda"].update(funzione_est_cod_fisc_azienda(BBOXES["cod_fiscale"], pdf))
+          busta_dict["info_azienda"].update(funzione_est_filiale_dipendenza(BBOXES["filliale/dipendenza"], pdf))
+        
+
+          "__________________sezione info aggiuntive/personale____________________"
+          busta_dict["info_dipendente"] = {}
+          busta_dict["info_dipendente"].update(funzione_est_info_agg(BBOXES["info_aggiuntive"], pdf))
+          busta_dict["info_dipendente"].update(funzione_est_codice_dip(BBOXES["codice_dipendente"], pdf))
+            # busta_dict["info_dipendente"].update(funzione_est_cognome_nome(BBOXES["cognome_e_nome"], pdf))# per non ripetere le info del dipendente
+          busta_dict["info_dipendente"].update(funzione_est_codice_fiscale(BBOXES["codice_fiscale"], pdf))
+          busta_dict["info_dipendente"].update(funzione_estr_matricola(BBOXES["matricola"], pdf))
+          busta_dict["info_dipendente"].update(funzione_est_data_nascita(BBOXES["data_di_nascita"], pdf))
+
+
+          "_________________sezione elementi della retribuzione____________________"
+          busta_dict["elementi_della_retribuzione"] = {}
+          busta_dict["elementi_della_retribuzione"].update(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_1"], pdf))
+          busta_dict["elementi_della_retribuzione"].update(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_2"], pdf))
+          busta_dict["elementi_della_retribuzione"].update(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_3"], pdf))
+          busta_dict["elementi_della_retribuzione"].update(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_4"], pdf))
+          busta_dict["elementi_della_retribuzione"].update(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_5"], pdf))
+          busta_dict["elementi_della_retribuzione"].update(funzione_estr_elementi_retributivi_per_colonna(BBOXES["elementi_retributivi_colonna_6"], pdf))
+
+
+          "___________________sezione inps ______________________________________________________________"
+          busta_dict["inps"] = {}
+          busta_dict["inps"].update(funzione_estr_dati_inps_settimane(BBOXES["inps_settimane"], pdf))
+          busta_dict["inps"].update(funzione_estr_dati_inps_giorni(BBOXES["inps_giorni"], pdf))
+          busta_dict["inps"].update(funzione_estr_dati_inps_ore(BBOXES["inps_ore"], pdf))
+
+
+          "____________________sezione minimale___________________________________________________________"
+          busta_dict["minimale"] = {}
+          busta_dict["minimale"].update(funzione_estr_dati_minimale_giorni(BBOXES["minimale_giorni"], pdf))
+          busta_dict["minimale"].update(funzione_estr_dati_minimale_ore(BBOXES["minimale_ore"], pdf))
+
+
+          "_____________________sezione lavorato___________________________________________________________"
+          busta_dict["lavorato"] = {}
+          busta_dict["lavorato"].update(funzione_estr_dati_lavorato_giorni(BBOXES["lavorato_giorni"], pdf))
+          busta_dict["lavorato"].update(funzione_estr_dati_lavorato_ore_ordinarie(BBOXES["lavorato_ore_ordinarie"], pdf))
+          busta_dict["lavorato"].update(funzione_estr_dati_lavorato_ore_straordinarie(BBOXES["lavorato_ore_straordinarie"], pdf))
+
+          "_____________________ sezione giorni e ore lavorato______________________________________________"
+            #busta_dict["giorni_ore_lavorate"] = funzione_giorni_ore_lavorate(BBOXES["giorni_lavorati"],pdf)
+          
+          busta_dict.update(funzione_giorni_ore_lavorate(BBOXES["giorni_lavorati"],pdf)) # si aggiorna busta_dict con i valori del dizionario ottenuto
+
+            
+          "______________________altri dati__________________________________________________________________"
+            #con update, aggiorno il dizionario busta_dict con i valori del dizionario ritornato dalla funzione.
+          busta_dict.update(funzione_ore_ordinarie(BBOXES["ore_totali"],pdf))
+          busta_dict.update(funzione_est_periodo_rif(BBOXES["periodo_riferimento"],pdf))
+          busta_dict.update(funzione_est_periodo_retrib(BBOXES["periodo_di_retribuzione"],pdf))
+          busta_dict.update(funzione_data_assunzione(BBOXES["data_assunzione"],pdf))
+          busta_dict.update(funzione_estr_data_cessazione(BBOXES["data_cessazione"],pdf))
+          busta_dict.update(funzione_estr_ope_o_imp(BBOXES["ope/imp"],pdf))
+          busta_dict.update(funzione_estr_qta_partime(BBOXES["qta_partime"],pdf))
+          busta_dict.update(funzione_estr_giorni_detrazioni(BBOXES["giorni_detrazioni"],pdf))
+          busta_dict.update(funzione_estr_prossimo_scatto(BBOXES["prossimo_scatto"],pdf))
+          busta_dict.update(funzione_estr_netto_mese(BBOXES["netto_al_mese"],pdf))
+          busta_dict.update(funzione_est_centro_costo(BBOXES["centro_di_costo"],pdf))
         
