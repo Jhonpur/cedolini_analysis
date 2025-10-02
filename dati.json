@@ -1,21 +1,21 @@
 {
     "info_azienda": {
-        "nome_azienda": "G. MARIANI SRL",
-        "indirizzo_azienda": "VIA VITTORIO EMANUELE 6, 20900 MONZA (MB)",
+        "nome_azienda": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
+        "indirizzo_azienda": "1e71dcc67aec80b5dc9e27a30e098f5934dfaf0e6e196e478167442a3a3f1d28",
         "codice_azienda": "000200",
-        "ragione_sociale": "G. MARIANI SRL",
-        "codice_fiscale_azienda": "03672240151",
-        "posizione_inps": "4932021881/01",
-        "p.a.t. inail": "025054178/60",
+        "ragione_sociale": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
+        "codice_fiscale_azienda": "60701b1b208b8d6ec664ba4bcdfbab4089e0f07eeda8c950a4deafb6a9a6254c",
+        "posizione_inps": "06d9571d540365311e7d81cc893374ef55e4b034dc49874708ce8fb70edc55b3",
+        "p.a.t. inail": "82c88a00f6d4899dbd4f6aea4d4db97eca81ba7d13f63a15e6c640fb727b72da",
         "filliale": "0000000001 , monza"
     },
     "info_dipendente": {
-        "nome_e_cognome_dip": "MODICA ELISA",
-        "indirizzo_dipendente": "via Piermarini Giuseppe 52, 20853 BIASSONO (MB)",
+        "nome_e_cognome_dip": "f87091adc9508dc102bbb321a7f55841aacc6eadf108b70035683902c8959305",
+        "indirizzo_dipendente": "652d35d391fa9ad0ee2c7ce16680f0456c9a8844d8247516f81fbc65d5dd4a4c",
         "codice_dipendente": "0000022",
-        "codice_fiscale_dipendente": "MDCLSE74R68F704I",
+        "codice_fiscale_dipendente": "668b0405c45282417962dffa5e082aec0d8df212040b32f01d2ea40d4cb7effe",
         "matricola": null,
-        "data_di_nascita": "28-10-1974"
+        "data_di_nascita": "17779a782043050b7f2427b826dbd276bb5ae0a6aa309d634a3e69a060dc6571"
     },
     "elementi_della_retribuzione": {
         "paga_base": 1192.46,
