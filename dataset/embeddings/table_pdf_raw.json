@@ -845,10 +845,6 @@
                 "null": ""
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "1",
                 "null": null
             },
@@ -881,10 +877,6 @@
                 "null": ""
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "4",
                 "null": null
             },
@@ -911,10 +903,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "1",
@@ -961,10 +949,6 @@
                 "null": ""
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "1",
                 "null": null
             }
@@ -987,10 +971,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "",
@@ -1035,10 +1015,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "1",
@@ -1071,10 +1047,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "",
@@ -1180,10 +1152,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "e5",
@@ -1213,10 +1181,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "e2",
@@ -1320,10 +1284,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "Account Manager\nSales Advisor\nDemand Manager\nWeb Account Manager",
                 "null": null
             },
@@ -1358,10 +1318,6 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -1414,10 +1370,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "Analista Programmatore\nResponsabile Sviluppo\nSW\nMobile Application\nDeveloper\nFront-end Web\nDeveloper\nApplication Developer",
                 "null": null
             },
@@ -1463,10 +1415,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "IT Manager\nOperations Manager\nService Manager\nService Advisor",
                 "null": null
             },
@@ -1505,10 +1453,6 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -1561,10 +1505,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "IT Quality Auditor\nQuality Manager\nQuality Assurance\nManager",
                 "null": null
             },
@@ -1603,10 +1543,6 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -1656,10 +1592,6 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -1718,10 +1650,6 @@
             {
                 "": "",
                 "null": null
-            },
-            {
-                "": "",
-                "null": null
             }
         ]
     },
@@ -1750,10 +1678,6 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -2048,10 +1972,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "€\n41\n6,6\n7",
                 "null": null
             },
@@ -2105,10 +2025,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "7,5\n0",
                 "null": null
             },
@@ -2129,16 +2045,8 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": null,
                 "null": ""
-            },
-            {
-                "": null,
-                "null": null
             },
             {
                 "": null,
@@ -2207,10 +2115,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "€ 303,81",
@@ -2301,10 +2205,6 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -2400,27 +2300,7 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "€\n190,\n22",
-                "null": null
-            },
-            {
-                "": "",
-                "null": null
-            },
-            {
-                "": null,
-                "null": null
-            },
-            {
-                "": null,
-                "null": null
-            },
-            {
-                "": null,
                 "null": null
             },
             {
@@ -2552,10 +2432,6 @@
                 "null": null
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": null,
                 "null": null
             },
@@ -2565,14 +2441,6 @@
             },
             {
                 "": "1469,55",
-                "null": null
-            },
-            {
-                "": "",
-                "null": null
-            },
-            {
-                "": "",
                 "null": null
             },
             {
@@ -2625,15 +2493,7 @@
             },
             {
                 "": null,
-                "null": null
-            },
-            {
-                "": null,
                 "null": ""
-            },
-            {
-                "": null,
-                "null": null
             },
             {
                 "": null,
@@ -2708,10 +2568,6 @@
                 "null": ""
             },
             {
-                "": "",
-                "null": null
-            },
-            {
                 "": "1717,04",
                 "null": null
             },
@@ -2721,15 +2577,7 @@
             },
             {
                 "": "",
-                "null": null
-            },
-            {
-                "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "3044,98",
@@ -2818,14 +2666,6 @@
             {
                 "": null,
                 "null": null
-            },
-            {
-                "": null,
-                "null": null
-            },
-            {
-                "": null,
-                "null": null
             }
         ]
     },
@@ -2852,10 +2692,6 @@
             {
                 "": "",
                 "null": ""
-            },
-            {
-                "": "",
-                "null": null
             },
             {
                 "": "1580,51",
