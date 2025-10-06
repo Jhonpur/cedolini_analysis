@@ -25,8 +25,8 @@ il resto dei dati della busta paga verranno registrate come classici dato di un 
 BBOXES = {
     #==================pagina 1================================
     "azienda": (29, 20, 420, 115), #pagina 1
-    "info_aggiuntive": (29, 120, 580, 270), #pagina 1
-    "periodo_riferimento": (29, 270, 580, 300), #pagina 1
+    "informazioni_aggiuntive": (29, 120, 580, 270), #pagina 1
+    "periodo_di_riferimento": (29, 270, 580, 300), #pagina 1
 
     #______________sezione giorni lavorati_____________________
     "giorni_lavorati": (28, 295, 580, 720), #pagina 1
@@ -37,7 +37,7 @@ BBOXES = {
     "codice_azienda":(24, 23, 430, 45), #pagina 2
     "indirizzo": (24, 47, 430, 72), #pagina 2
     "cod_fiscale": (24, 73, 270, 92),  #pagina 2
-    "filliale/dipendenza":(252, 73, 430, 92), #pagina 2
+    "filiale/dipendenza":(252, 73, 430, 92), #pagina 2
     "centro_di_costo":(24, 97, 430, 130), #pagina 2
     "periodo_di_retribuzione":(410, 93, 580, 130), #pagina 2
     "codice_dipendente": (24, 131, 80, 155), #pagina 2
@@ -143,7 +143,7 @@ def funzione_est_info_agg(bbox,pdf) -> dict:
     lista_info = []
     for line in text.split('\n'):
         lista_info.append(line) # la lista avra questa struttura: [titoli,codice,nome+cognome,via_indirizzo,cap_e_regione]
-    dati["nome_e_cognome_dip"]   = lista_info[2]
+    dati["nome_e_cognome_dipendente"]   = lista_info[2]
     dati["indirizzo_dipendente"] = lista_info[3]+", "+lista_info[4]
     return dati
 
@@ -298,9 +298,9 @@ def funzione_est_filiale_dipendenza(bbox,pdf) -> dict:
     pattern = re.compile(r"(\d+)$") #pattern per ottenere il codice filliale
     match = pattern.search(lista_info[0])
     if match:
-        dati["filliale"] = match.group(1) +" , "+lista_info[1]
+        dati["filiale"] = match.group(1) +" , "+lista_info[1]
     else:
-       dati["filliale"] = None
+       dati["filiale"] = None
     return dati   
 
 
@@ -781,23 +781,23 @@ def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
     with pdfplumber.open(path) as pdf:
 
           "______________sezione azienda ________________________________________"
-          busta_dict["info_azienda"] = {}
+          busta_dict["informazioni_azienda"] = {}
         
-          busta_dict["info_azienda"].update(funzione_est_dati_azienda(BBOXES["azienda"], pdf))
-          busta_dict["info_azienda"].update(funzione_est_cod_azienda(BBOXES["codice_azienda"], pdf))
-          # busta_dict["info_azienda"].update(funzione_est_indirizzo(BBOXES["indirizzo"], pdf))  #per non ripeter il nome dell'azienda
-          busta_dict["info_azienda"].update(funzione_est_cod_fisc_azienda(BBOXES["cod_fiscale"], pdf))
-          busta_dict["info_azienda"].update(funzione_est_filiale_dipendenza(BBOXES["filliale/dipendenza"], pdf))
+          busta_dict["informazioni_azienda"].update(funzione_est_dati_azienda(BBOXES["azienda"], pdf))
+          busta_dict["informazioni_azienda"].update(funzione_est_cod_azienda(BBOXES["codice_azienda"], pdf))
+          # busta_dict["informazioni_azienda"].update(funzione_est_indirizzo(BBOXES["indirizzo"], pdf))  #per non ripeter il nome dell'azienda
+          busta_dict["informazioni_azienda"].update(funzione_est_cod_fisc_azienda(BBOXES["cod_fiscale"], pdf))
+          busta_dict["informazioni_azienda"].update(funzione_est_filiale_dipendenza(BBOXES["filiale/dipendenza"], pdf))
         
 
           "__________________sezione info aggiuntive/personale____________________"
-          busta_dict["info_dipendente"] = {}
-          busta_dict["info_dipendente"].update(funzione_est_info_agg(BBOXES["info_aggiuntive"], pdf))
-          busta_dict["info_dipendente"].update(funzione_est_codice_dip(BBOXES["codice_dipendente"], pdf))
-            # busta_dict["info_dipendente"].update(funzione_est_cognome_nome(BBOXES["cognome_e_nome"], pdf))# per non ripetere le info del dipendente
-          busta_dict["info_dipendente"].update(funzione_est_codice_fiscale(BBOXES["codice_fiscale"], pdf))
-          busta_dict["info_dipendente"].update(funzione_estr_matricola(BBOXES["matricola"], pdf))
-          busta_dict["info_dipendente"].update(funzione_est_data_nascita(BBOXES["data_di_nascita"], pdf))
+          busta_dict["informazioni_dipendente"] = {}
+          busta_dict["informazioni_dipendente"].update(funzione_est_info_agg(BBOXES["informazioni_aggiuntive"], pdf))
+          busta_dict["informazioni_dipendente"].update(funzione_est_codice_dip(BBOXES["codice_dipendente"], pdf))
+            # busta_dict["informazioni_dipendente"].update(funzione_est_cognome_nome(BBOXES["cognome_e_nome"], pdf))# per non ripetere le info del dipendente
+          busta_dict["informazioni_dipendente"].update(funzione_est_codice_fiscale(BBOXES["codice_fiscale"], pdf))
+          busta_dict["informazioni_dipendente"].update(funzione_estr_matricola(BBOXES["matricola"], pdf))
+          busta_dict["informazioni_dipendente"].update(funzione_est_data_nascita(BBOXES["data_di_nascita"], pdf))
 
 
           "_________________sezione elementi della retribuzione____________________"
@@ -838,7 +838,7 @@ def estrattore_pdfplumber(path, busta_dict: dict) -> dict:
           "______________________altri dati__________________________________________________________________"
             #con update, aggiorno il dizionario busta_dict con i valori del dizionario ritornato dalla funzione.
           busta_dict.update(funzione_ore_ordinarie(BBOXES["ore_totali"],pdf))
-          busta_dict.update(funzione_est_periodo_rif(BBOXES["periodo_riferimento"],pdf))
+          busta_dict.update(funzione_est_periodo_rif(BBOXES["periodo_di_riferimento"],pdf))
           busta_dict.update(funzione_est_periodo_retrib(BBOXES["periodo_di_retribuzione"],pdf))
           busta_dict.update(funzione_data_assunzione(BBOXES["data_assunzione"],pdf))
           busta_dict.update(funzione_estr_data_cessazione(BBOXES["data_cessazione"],pdf))

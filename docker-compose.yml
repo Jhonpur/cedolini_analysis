@@ -1,32 +1,63 @@
 version: "3.9"
+
 services:
   app:
     build: .
-    container_name: myapp
+    container_name: ollama-python
     depends_on:
       - db
-    ports:
-      - "8000:8000"  # FastAPI
-      - "3000:3000"  # WebUI
-      - "8888:8888"  # Jupyter Notebook
-    environment:
-      DATABASE_URL: "postgresql://postgres:Smantellato2_@db:5432/mydb"
-      JUPYTER_TOKEN: "mysecret"   # token per sicurezza
+      - ollama
     volumes:
-      - .:/app
+      - .:/app                 # codice sorgente
+      - ./dataset:/app/dataset # dataset e vectorstore FAISS
+    environment:
+      # Cambia modello LLM al volo
+      - LLM_MODEL=phi3:mini
+      # Database
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/cedolini
+      # Host Ollama
+      - OLLAMA_HOST=http://ollama:11435
+    stdin_open: true
+    tty: true
+    command: ["python", "main.py"]
+    ports:
+      - "8001:8001"  # porta API backend (opzionale)
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "11435:11435"
+    volumes:
+      - ollama_models:/root/.ollama
+    pull_policy: always
 
   db:
-    image: postgres:16
-    container_name: cedolini-db
+    image: postgres:15
+    container_name: postgres-db
+    restart: always
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
       POSTGRES_DB: cedolini
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-      - pgdata:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: webui
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./frontend:/usr/src/app
+    stdin_open: true
+    tty: true
 
 volumes:
-  pgdata:
+  postgres_data:
+  ollama_models:

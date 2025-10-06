@@ -1,3 +1,4 @@
+import os
 import json
 from pathlib import Path
 from langchain_community.vectorstores import FAISS
@@ -9,7 +10,12 @@ from langchain.schema.runnable import RunnablePassthrough, RunnableMap
 
 # ---------------- CONFIG ----------------
 DATASET_DIR = Path("dataset")
-MODEL = "phi3:mini"   # modello di default (puoi cambiarlo)
+
+
+MODEL = os.getenv("LLM_MODEL", "phi3:mini")
+# MODEL = "phi3:mini"
+# llama:latest
+# gemma3:4b
 
 TEXT_DB_PATH = DATASET_DIR / "embeddings" / "vectorstore_text"
 TABLE_DB_PATH = DATASET_DIR / "embeddings" / "vectorstore_tables"
@@ -58,11 +64,14 @@ CUSTOM_PROMPT = PromptTemplate(
     input_variables=["normativa", "tabelle", "cedolino", "query"]
 )
 
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://ollama:11435")
 
 # ---------------- FUNZIONI MODELLO ----------------
 def build_chain(model_name: str, temperature: float = 0):
     """Crea una catena QA per un modello LLM specifico."""
-    llm = ChatOllama(model=model_name, temperature=temperature)
+    llm = ChatOllama(model=model_name, temperature=temperature, host=OLLAMA_HOST)
+
+    # llm = ChatOllama(model=model_name, temperature=temperature)
 
     qa_chain = (
         RunnableMap({
@@ -75,7 +84,6 @@ def build_chain(model_name: str, temperature: float = 0):
         | llm
     )
     return qa_chain
-
 
 # ---------------- FUNZIONI PIPELINE ----------------
 def load_payroll(payroll_id: int) -> dict:

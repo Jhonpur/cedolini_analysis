@@ -52,7 +52,7 @@ def hash_value(s: str) -> str:
 SENSITIVE_KEYS = {
     "nome_azienda",
     "indirizzo_azienda",
-    "nome_e_cognome_dip",
+    "nome_e_cognome_dipendente",
     "indirizzo_dipendente",
     "codice_fiscale",
     "pat_inail",

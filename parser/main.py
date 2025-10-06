@@ -3,15 +3,21 @@ import json
 from pymupdf_estrattore import estrattore_pymupdf
 from pdfplumber_estrattore import estrattore_pdfplumber
 from extract_voices import extract_voci_variabili
+from hashing import anonymize_dict
+
 
 # ---------------- CONFIG ----------------
+BASE_DIR = Path(__file__).resolve().parent.parent  # da parser -> cedolini_analysis
+DATASET_DIR = BASE_DIR / "dataset" / "cedolini" / "cleaned"
+OUTPUT_DIR = BASE_DIR / "dataset" / "payrolls_json"  # nuova cartella per i json
+
+# Dizionario dei file PDF di input
 PAYROLL_PATHS = {
-    3: Path("../buste_paghe/Azienda 200 dip 03 - mese 01.2025_clean.pdf"),
-    5: Path("../buste_paghe/Azienda 200 dip 05 - mese 01.2025_clean.pdf"),
-    22: Path("../buste_paghe/Azienda 200 dip 22 - mese 01.2025_clean.pdf"),
+    3: DATASET_DIR / "Azienda 200 dip 03 - mese 01.2025_clean.pdf",
+    5: DATASET_DIR / "Azienda 200 dip 05 - mese 01.2025_clean.pdf",
+    22: DATASET_DIR / "Azienda 200 dip 22 - mese 01.2025_clean.pdf",
 }
 
-OUTPUT_JSON = Path("dati.json")
 
 # ---------------- FUNZIONI ----------------
 def estrai_busta(payroll_path: Path) -> dict:
@@ -41,7 +47,7 @@ def main():
         return
 
     payroll_path = PAYROLL_PATHS[payroll_id]
-    print(f"\n📄 Elaborazione payroll: {payroll_path}")
+    print(f"\nElaborazione payroll: {payroll_path}")
 
     # Estraggo i dati
     busta_dict = estrai_busta(payroll_path)
@@ -51,11 +57,17 @@ def main():
     for chiave, valore in busta_dict.items():
         print(f"{chiave}: {valore}")
 
-    # Salvo su JSON
-    with OUTPUT_JSON.open("w", encoding="utf-8") as f:
-        json.dump(busta_dict, f, ensure_ascii=False, indent=4)
+    # Anonimizzazione (se necessario)
+    json_hash = anonymize_dict(busta_dict)
 
-    print(f"\nDati salvati in {OUTPUT_JSON}")
+    # ---- Salvataggio JSON ----
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)  # crea la cartella se non esiste
+    output_path = OUTPUT_DIR / f"payroll_{payroll_id}.json"
+
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(json_hash, f, ensure_ascii=False, indent=4)
+
+    print(f"\nDati salvati in: {output_path.resolve()}")
 
 
 if __name__ == "__main__":
