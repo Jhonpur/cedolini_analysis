@@ -52,20 +52,33 @@ services:
       timeout: 5s
       retries: 5
 
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: webui
-    ports:
-      - "3001:3001"
-    volumes:
-      - ./frontend:/usr/src/app
-    environment:
-      - API_URL=http://app:8001
-    stdin_open: true
-    tty: true
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #   container_name: webui
+  #   ports:
+  #     - "3001:3001"
+  #   volumes:
+  #     - ./frontend:/usr/src/app
+  #     - /usr/src/app/node_modules
+  #   environment:
+  #     - API_URL=http://app:8001
+  #   stdin_open: true
+  #   tty: true
+    
+  # frontend:
+  #   image: ghcr.io/open-webui/open-webui:latest
+  #   container_name: open-webui
+  #   ports:
+  #     - "3001:8081"
+  #   volumes:
+  #     - open-webui-data:/app/backend/data
+  #   environment:
+  #     - WEBUI_PORT=8081
+  #     - API_URL=http://app:8001  # se vuoi collegarlo al tuo backend
+  #   restart: unless-stopped
 
 volumes:
   postgres_data:
   ollama_models:
+  # open-webui-data:
