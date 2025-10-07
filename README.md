@@ -34,3 +34,27 @@ File essenziali Docker
 
 - wsl --shutdown
 Optimize-VHD -Path "C:\Users\gabriele.greco\AppData\Local\Docker\wsl\disk\docker_data.vhdx" -Mode Full
+
+- docker system df
+- docker container prune (rimuove i container fermati)
+- docker image prune -a (rimuove le immagini non collegate a container attivi)
+- docker volume prune (rimuove i volumi non usati)
+- docker system prune -a --volumes (pulizia completa, tutto)
+- docker builder prune (controlla la cache di build)
+- C:\Users\<NomeUtente>\AppData\Local\Docker\wsl\data\
+- C:\Users\<NomeUtente>\AppData\Local\Docker\wsl\disk\docker_data
+
+
+- docker compose build
+- docker compose up
+- docker compose run --rm app python main.py
+
+- git fetch origin
+- git reset --hard origin/main
+
+- problema aspose-pdf (per rimozione del)
+
+
+- docker exec -it ollama /bin/bash (per entrare dentro il container ollama)
+- ollama list
+- ollama pull phi3:mini

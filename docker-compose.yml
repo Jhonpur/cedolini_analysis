@@ -1,8 +1,8 @@
-version: "3.9"
-
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.app
     container_name: ollama-python
     depends_on:
       db:
@@ -12,6 +12,7 @@ services:
     volumes:
       - .:/app
       - ./dataset:/app/dataset
+      - ollama_models:/root/.ollama  # condiviso per i modelli
     environment:
       - LLM_MODEL=phi3:mini
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/cedolini
@@ -21,18 +22,23 @@ services:
       - "8001:8001"
 
   ollama:
-    image: ollama/ollama:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama
     container_name: ollama
     restart: always
     ports:
       - "11435:11435"
     volumes:
       - ollama_models:/root/.ollama
+    environment:
+    - OLLAMA_HOST=0.0.0.0:11435
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:11435/api/tags"]
+      test: ["CMD-SHELL", "curl -f http://localhost:11435/api/tags || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 30s
 
   db:
     image: postgres:15
