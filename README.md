@@ -29,3 +29,8 @@ File essenziali Docker
 - `dockerfile`: è il file principale per creare l'immagine docker
 - `docker-compose.yml`: strumento per avviare più container insieme, collegati tra loro. In questo caso a noi servirà per il database ed anche per il modello LLM. Comunicano tra di loro tramite delle porte.
 - ci saranno vari container ognuno con le proprie applicazioni
+
+
+
+- wsl --shutdown
+Optimize-VHD -Path "C:\Users\gabriele.greco\AppData\Local\Docker\wsl\disk\docker_data.vhdx" -Mode Full

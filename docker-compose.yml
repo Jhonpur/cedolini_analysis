@@ -5,23 +5,20 @@ services:
     build: .
     container_name: ollama-python
     depends_on:
-      - db
-      - ollama
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
     volumes:
-      - .:/app                 # codice sorgente
-      - ./dataset:/app/dataset # dataset e vectorstore FAISS
+      - .:/app
+      - ./dataset:/app/dataset
     environment:
-      # Cambia modello LLM al volo
       - LLM_MODEL=phi3:mini
-      # Database
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/cedolini
-      # Host Ollama
       - OLLAMA_HOST=http://ollama:11435
-    stdin_open: true
-    tty: true
     command: ["python", "main.py"]
     ports:
-      - "8001:8001"  # porta API backend (opzionale)
+      - "8001:8001"
 
   ollama:
     image: ollama/ollama:latest
@@ -31,7 +28,11 @@ services:
       - "11435:11435"
     volumes:
       - ollama_models:/root/.ollama
-    pull_policy: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11435/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   db:
     image: postgres:15
@@ -45,6 +46,11 @@ services:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   frontend:
     build:
@@ -55,6 +61,8 @@ services:
       - "3001:3001"
     volumes:
       - ./frontend:/usr/src/app
+    environment:
+      - API_URL=http://app:8001
     stdin_open: true
     tty: true
 

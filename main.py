@@ -11,6 +11,7 @@ from langchain.schema.runnable import RunnablePassthrough, RunnableMap
 # ---------------- CONFIG ----------------
 DATASET_DIR = Path("dataset")
 
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://ollama:11435")
 
 MODEL = os.getenv("LLM_MODEL", "phi3:mini")
 # MODEL = "phi3:mini"
@@ -63,8 +64,6 @@ CUSTOM_PROMPT = PromptTemplate(
     template=TEMPLATE,
     input_variables=["normativa", "tabelle", "cedolino", "query"]
 )
-
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://ollama:11435")
 
 # ---------------- FUNZIONI MODELLO ----------------
 def build_chain(model_name: str, temperature: float = 0):
