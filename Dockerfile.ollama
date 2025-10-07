@@ -1,24 +1,13 @@
-# ==============================
-# Dockerfile Ollama
-# ==============================
 FROM ollama/ollama:latest
 
-# Installiamo curl se necessario
 RUN apt-get update && apt-get install -y curl bash && rm -rf /var/lib/apt/lists/*
 
-# Script di entrypoint per avvio e pull modello
-RUN echo '#!/bin/bash\n\
-set -e\n\
-# Avvia il server Ollama in background\n\
-ollama serve --host 0.0.0.0 --port 11435 &\n\
-# Attendi che il server sia pronto\n\
-sleep 10\n\
-# Scarica il modello phi3:mini se non presente\n\
-if ! ollama list | grep -q "phi3:mini"; then\n\
-    echo "Scarico modello phi3:mini..."\n\
-    ollama pull phi3:mini\n\
-fi\n\
-# Mantieni il server in foreground\n\
-wait\n' > /start.sh && chmod +x /start.sh
-
-CMD ["/start.sh"]
+CMD [ "bash", "-c", "\
+ollama serve --host 0.0.0.0 --port 11435 & \
+sleep 10; \
+if ! ollama list | grep -q 'phi3:mini'; then \
+    echo 'Scarico modello phi3:mini...'; \
+    ollama pull phi3:mini; \
+fi; \
+wait \
+" ]
