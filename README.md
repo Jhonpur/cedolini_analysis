@@ -31,7 +31,6 @@ File essenziali Docker
 - ci saranno vari container ognuno con le proprie applicazioni
 
 
-
 - wsl --shutdown
 Optimize-VHD -Path "C:\Users\gabriele.greco\AppData\Local\Docker\wsl\disk\docker_data.vhdx" -Mode Full
 
@@ -58,3 +57,11 @@ Optimize-VHD -Path "C:\Users\gabriele.greco\AppData\Local\Docker\wsl\disk\docker
 - docker exec -it ollama /bin/bash (per entrare dentro il container ollama)
 - ollama list
 - ollama pull phi3:mini
+
+
+# Per far partire il tutto da terminale
+- bisogna essere nella cartella corrispondente (per backend e frontend)
+- backend: uvicorn main:app --reload --port 8001
+- frontend: streamlit run app.py
+- ollama: già partita se si ha l'app ollama
+- db
