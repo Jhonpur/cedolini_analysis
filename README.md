@@ -1,10 +1,12 @@
 # Cedolini Analysis
 
 ## Struttura Progetto
-- `parser`: posizione del parser del documento
 - `api`: API per le richieste
 - `database`: database relazionale e non relazionale per memorizzare i dati
+- `dataset`: cartella con tutti i file e i documenti necessari
 - `frontend`: cartella con piccola interfaccia utente implementata con WebUI
+- `parser`: posizione del parser del documento
+- `rules`: implementazione RAG del modello LLM per l'analisi delle query dei payroll 
 
 ### Comandi utili per lavorare con Git
 - c'è sempre un branch selezionato

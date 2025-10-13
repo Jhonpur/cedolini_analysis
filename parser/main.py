@@ -1,42 +1,62 @@
+from pathlib import Path
+import json
 from pymupdf_estrattore import estrattore_pymupdf
 from pdfplumber_estrattore import estrattore_pdfplumber
-from hashing import anonymize_dict
 from extract_voices import extract_voci_variabili
-import json 
+
+# ---------------- CONFIG ----------------
+PAYROLL_PATHS = {
+    3: Path("../buste_paghe/Azienda 200 dip 03 - mese 01.2025_clean.pdf"),
+    5: Path("../buste_paghe/Azienda 200 dip 05 - mese 01.2025_clean.pdf"),
+    22: Path("../buste_paghe/Azienda 200 dip 22 - mese 01.2025_clean.pdf"),
+}
+
+OUTPUT_JSON = Path("dati.json")
+
+# ---------------- FUNZIONI ----------------
+def estrai_busta(payroll_path: Path) -> dict:
+    """Esegue le 3 fasi di estrazione e ritorna il dizionario risultante."""
+    busta_dict = {}
+
+    # 1. estrazione testo principale
+    estrattore_pdfplumber(payroll_path, busta_dict)
+    # 2. estrazione aggiuntiva con pymupdf
+    estrattore_pymupdf(payroll_path, busta_dict)
+    # 3. estrazione delle voci variabili
+    extract_voci_variabili(payroll_path, busta_dict)
+
+    return busta_dict
 
 
-path_3 = r"C:\Users\lorenzo.pourpour\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 03 - mese 01.2025_clean.pdf"
-path_5 = r"C:\Users\lorenzo.pourpour\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 05 - mese 01.2025_clean.pdf"
-path_22 = r"C:\Users\lorenzo.pourpour\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 22 - mese 01.2025_clean.pdf"
-#non funzionano perche sono immagini 
-path_6 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 06 - mese 01.2025_clean.pdf"
-path_10 = r"C:\Users\ange.kadjafomekon\OneDrive - AGM Solutions\Desktop\cedolini_analysis\parser\buste_paghe\Azienda 200 dip 10 - mese 01.2025_clean.pdf"
+# ---------------- MAIN ----------------
+def main():
+    print("Payroll disponibili:", list(PAYROLL_PATHS.keys()))
+    try:
+        payroll_id = int(input("Inserisci il numero del payroll da estrarre: "))
+        if payroll_id not in PAYROLL_PATHS:
+            print(f"Payroll {payroll_id} non trovato.")
+            return
+    except ValueError:
+        print("Inserisci un numero valido.")
+        return
 
-#path per container
-path_3_cont = "/workspaces/cedolini_analysis/parser/buste_paghe/Azienda 200 dip 03 - mese 01.2025_clean.pdf"
-path_5_cont = "/workspaces/cedolini_analysis/parser/buste_paghe/Azienda 200 dip 05 - mese 01.2025_clean.pdf"
-path_22_cont = "/workspaces/cedolini_analysis/parser/buste_paghe/Azienda 200 dip 22 - mese 01.2025_clean.pdf"
+    payroll_path = PAYROLL_PATHS[payroll_id]
+    print(f"\n📄 Elaborazione payroll: {payroll_path}")
 
-busta_dict = {}
+    # Estraggo i dati
+    busta_dict = estrai_busta(payroll_path)
 
-#per fare l'estrazione completa , si deve chiamare tutti e tre funzioni in questo ordine preciso :
+    # Stampo i dati
+    print("\n=== Risultato estrazione ===")
+    for chiave, valore in busta_dict.items():
+        print(f"{chiave}: {valore}")
 
-#1
-estrattore_pdfplumber(path_22_cont,busta_dict)
-#2
-estrattore_pymupdf(path_22_cont,busta_dict)
-#3
-extract_voci_variabili(path_22_cont, busta_dict)
+    # Salvo su JSON
+    with OUTPUT_JSON.open("w", encoding="utf-8") as f:
+        json.dump(busta_dict, f, ensure_ascii=False, indent=4)
 
-busta_dict_anon = anonymize_dict(busta_dict)
+    print(f"\nDati salvati in {OUTPUT_JSON}")
 
-for chiave, valore in busta_dict_anon.items():
-    print(f"{chiave}: {valore}")
 
-# for chiave, valore in busta_dict.items():
-#     print(f"{chiave}: {valore}")
-   
-
-#crea un file json con le info della busta paga 
-with open("dati.json", "w", encoding="utf-8") as f:
-    json.dump(busta_dict_anon, f, ensure_ascii=False, indent=4)
+if __name__ == "__main__":
+    main()
