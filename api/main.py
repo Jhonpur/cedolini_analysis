@@ -3,7 +3,8 @@ from typing import List
 from parser.pymupdf_estrattore import estrattore_pymupdf
 from parser.pdfplumber_estrattore import estrattore_pdfplumber
 from parser.extract_voices import extract_voci_variabili
-from parser.hashing import anonymize_dict
+from parser.hashing import anonymize_dict, formatta_date
+from database.salvataggioDB import salvataggio_su_db
 import shutil
 import fitz
 import io, traceback
@@ -14,11 +15,13 @@ app = FastAPI()
 
 @app.post("/secure-upload")
 async def secure_upload(uploaded_file: UploadFile = File(...)):
-    if not uploaded_file.filename.endswith(".pdf"): # solo file .pdf
+    # solo file .pdf
+    if not uploaded_file.filename.endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Caricare solo file PDF")
     
+    # solo file di max 5MB
     contents = await uploaded_file.read()
-    if len(contents) > 5 * 1024*1024:  # solo file di max 5MB
+    if len(contents) > 5 * 1024*1024:
         raise HTTPException(status_code=400, detail="File troppo grande (max 5MB)")
 
     busta_dict = {}
@@ -32,27 +35,34 @@ async def secure_upload(uploaded_file: UploadFile = File(...)):
         dati_pdfplumber = estrattore_pdfplumber(tmp_path, busta_dict)
         dati_pymupdf = estrattore_pymupdf(tmp_path, busta_dict)
         dati_voci_variabili = extract_voci_variabili(tmp_path, busta_dict)
+         # 4. gestione date in formato (YY-MM-DD)
+        formatta_date(busta_dict)
+        # Anonimizzazione e inserimento dati a DB
+        busta_dict_anon = anonymize_dict(busta_dict)
+        # print(busta_dict_anon)
+        salvataggio_su_db(busta_dict_anon)
+
+        return{
+            "Messaggio": f"File '{uploaded_file.filename}' elaborato e salvato nel DB"
+        }
 
     except Exception as e:
         print("ERRORE", e)
         traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Errore durante l'estrazione: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Errore durante l'elaborazione: {str(e)}")
     
     finally:
         # Cancella il file temporaneo
         if 'tmp_path' in locals() and os.path.exists(tmp_path):
             os.remove(tmp_path)
 
-    busta_dict_anon = anonymize_dict(busta_dict)
-    # print(busta_dict_anon)
-
-    return {
-        "Messaggio": f"File '{uploaded_file.filename}' processato correttamente",
-        #"busta dict": busta_dict,
-        "dati_anonimizzati": busta_dict_anon,
-        # "estrazione_plumber": dati_pdfplumber,
-        # "estrazione_pymu": dati_pymupdf
-    }
+    # return {
+    #     "Messaggio": f"File '{uploaded_file.filename}' processato correttamente",
+    #     #"busta dict": busta_dict,
+    #     "dati_anonimizzati": busta_dict_anon,
+    #     # "estrazione_plumber": dati_pdfplumber,
+    #     # "estrazione_pymu": dati_pymupdf
+    # }
 
 
 

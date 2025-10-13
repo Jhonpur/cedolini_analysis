@@ -1,5 +1,5 @@
 {
-    "info_azienda": {
+    "informazioni_azienda": {
         "nome_azienda": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
         "indirizzo_azienda": "1e71dcc67aec80b5dc9e27a30e098f5934dfaf0e6e196e478167442a3a3f1d28",
         "codice_azienda": "000200",
@@ -7,10 +7,10 @@
         "codice_fiscale_azienda": "60701b1b208b8d6ec664ba4bcdfbab4089e0f07eeda8c950a4deafb6a9a6254c",
         "posizione_inps": "06d9571d540365311e7d81cc893374ef55e4b034dc49874708ce8fb70edc55b3",
         "p.a.t. inail": "82c88a00f6d4899dbd4f6aea4d4db97eca81ba7d13f63a15e6c640fb727b72da",
-        "filliale": "0000000001 , monza"
+        "filiale": "0000000001 , monza"
     },
-    "info_dipendente": {
-        "nome_e_cognome_dip": "f87091adc9508dc102bbb321a7f55841aacc6eadf108b70035683902c8959305",
+    "informazioni_dipendente": {
+        "nome_e_cognome_dipendente": "f87091adc9508dc102bbb321a7f55841aacc6eadf108b70035683902c8959305",
         "indirizzo_dipendente": "652d35d391fa9ad0ee2c7ce16680f0456c9a8844d8247516f81fbc65d5dd4a4c",
         "codice_dipendente": "0000022",
         "codice_fiscale_dipendente": "668b0405c45282417962dffa5e082aec0d8df212040b32f01d2ea40d4cb7effe",
@@ -165,13 +165,13 @@
         ]
     ],
     "ore_ordinarie": 75.0,
-    "periodo_riferimento": "Dicembre 2024",
+    "periodo_riferimento": "2024-12-01",
     "tipo_lavoro": "Lavoro dipendente",
-    "periodo_di_retribuzione": "Gennaio 2025",
+    "periodo_di_retribuzione": "2025-01-01",
     "variabi_di": "12/2024",
-    "data_di_assunzione": "23-05-2023",
+    "data_di_assunzione": "2023-05-23",
     "data_cessazione": null,
-    "IMP": null,
+    "tipo_contratto": "IMP",
     "tipo_livello": "Livello 4",
     "percentuale_part_time": 50.0,
     "giorni_detrazioni": 31.0,
@@ -201,9 +201,9 @@
         "ferie.residuo_AP": -49.3,
         "ferie.Maturato": 7.0,
         "ferie.Saldo": -42.3,
-        "perm.ex-fs.residuo_AP": -0.61667,
-        "perm.ex-fs.Maturato": 1.33333,
-        "perm.ex-fs.Saldo": 0.71666,
+        "perm_ex-fs.residuo_AP": -0.61667,
+        "perm_ex-fs.Maturato": 1.33333,
+        "perm_ex-fs.Saldo": 0.71666,
         "permessi.residuo_AP": null,
         "permessi.Maturato": null,
         "permessi.Saldo": null

@@ -1,4 +1,5 @@
 import re, hashlib
+from datetime import datetime
 '''
 def hash_value(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
@@ -52,7 +53,7 @@ def hash_value(s: str) -> str:
 SENSITIVE_KEYS = {
     "nome_azienda",
     "indirizzo_azienda",
-    "nome_e_cognome_dip",
+    "nome_e_cognome_dipendente",
     "indirizzo_dipendente",
     "codice_fiscale",
     "pat_inail",
@@ -97,6 +98,54 @@ def anonymize_dict(data: dict) -> dict:
         else:
             anon_data[key] = value
     return anon_data
+
+def formatta_date(dati):
+    """
+    Controlla e formatta le date presenti nel dizionario 'dati'
+    in stringhe 'YYYY-MM-DD' compatibili con PostgreSQL.
+
+    Gestisce formati tipo:
+    - '23-05-2023' → '2023-05-23'
+    - 'Dicembre 2024' → '2024-12-01'
+    - 'Gennaio 2025' → '2025-01-01'
+    """
+
+    mesi = {
+        "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5, "giugno": 6,
+        "luglio": 7, "agosto": 8, "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12
+    }
+
+    def parse_data(valore):
+        if not valore or not isinstance(valore, str):
+            return None
+
+        valore = valore.strip().lower()
+
+        # Caso 1: formato tipo "23-05-2023"
+        try:
+            data = datetime.strptime(valore, "%d-%m-%Y")
+            return data.strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+
+        # Caso 2: formato tipo "Dicembre 2024"
+        parti = valore.split()
+        if len(parti) == 2:
+            mese_nome, anno = parti
+            mese_num = mesi.get(mese_nome)
+            if mese_num:
+                return f"{anno}-{mese_num:02d}-01"
+
+        return None  # se non riconosciuto
+
+    # Applica la conversione ai campi di interesse
+    for chiave in ["periodo_riferimento", "periodo_di_retribuzione", "data_di_assunzione"]:
+        if chiave in dati:
+            dati[chiave] = parse_data(dati[chiave])
+
+    return dati
+
+
 
 # parsed_dict = {'info_azienda': {'nome_azienda': 'G. MARIANI SRL', 'indirizzo_azienda': 'VIA VITTORIO EMANUELE 6, 20900 MONZA (MB)', 'codice_azienda': '000200', 'ragione_sociale': 'G. MARIANI SRL', 'codice_fiscale_azienda': '03672240151', 'posizione_inps': '4932021881/01', 'p.a.t. inail': '025054178/60', 'filliale': '0000000001 , monza'},
 #                 'info_dipendente': {'nome_e_cognome_dip': 'MODICA ELISA', 'indirizzo_dipendente': 'via Piermarini Giuseppe 52, 20853 BIASSONO (MB)', 'codice_dipendente': '0000022', 'codice_fiscale_dipendente': 'MDCLSE74R68F704I', 'matricola': None, 'data_di_nascita': '28-10-1974'},

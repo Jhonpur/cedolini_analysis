@@ -1,5 +1,5 @@
 {
-    "info_azienda": {
+    "informazioni_azienda": {
         "nome_azienda": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
         "indirizzo_azienda": "1e71dcc67aec80b5dc9e27a30e098f5934dfaf0e6e196e478167442a3a3f1d28",
         "codice_azienda": "000200",
@@ -7,10 +7,10 @@
         "codice_fiscale_azienda": "60701b1b208b8d6ec664ba4bcdfbab4089e0f07eeda8c950a4deafb6a9a6254c",
         "posizione_inps": "06d9571d540365311e7d81cc893374ef55e4b034dc49874708ce8fb70edc55b3",
         "p.a.t. inail": "82c88a00f6d4899dbd4f6aea4d4db97eca81ba7d13f63a15e6c640fb727b72da",
-        "filliale": "0000000001 , monza"
+        "filiale": "0000000001 , monza"
     },
-    "info_dipendente": {
-        "nome_e_cognome_dip": "d75cceb750fab25fa24af0cd3d60b39ed61e7dc91cf527a604218d42c6168bb0",
+    "informazioni_dipendente": {
+        "nome_e_cognome_dipendente": "d75cceb750fab25fa24af0cd3d60b39ed61e7dc91cf527a604218d42c6168bb0",
         "indirizzo_dipendente": "1ffcd9fc47e390e363420fb06d8bae4600ab98d52c9731e655b627f708fdd3f4",
         "codice_dipendente": "0000005",
         "codice_fiscale_dipendente": "d2fba7ca9e57c8cf08258ca53b5eeb8d3966fb8f20212abc3fcbb3e055459f14",
@@ -32,7 +32,7 @@
         "inps_ore": 100.0
     },
     "minimale": {
-        "minimale_giorni": 1.0,
+        "minimale_giorni": null,
         "minimale_ore": 100.0
     },
     "lavorato": {
@@ -167,13 +167,13 @@
         ]
     ],
     "ore_ordinarie": 64.0,
-    "periodo_riferimento": "Dicembre 2024",
+    "periodo_riferimento": "2024-12-01",
     "tipo_lavoro": "Lavoro dipendente",
-    "periodo_di_retribuzione": "Gennaio 2025",
+    "periodo_di_retribuzione": "2025-01-01",
     "variabi_di": "12/2024",
-    "data_di_assunzione": "04-09-2014",
+    "data_di_assunzione": "2014-09-04",
     "data_cessazione": null,
-    "IMP": null,
+    "tipo_contratto": "IMP",
     "tipo_livello": "Livello 3",
     "percentuale_part_time": 50.0,
     "giorni_detrazioni": 31.0,
@@ -203,9 +203,9 @@
         "ferie.residuo_AP": -36.87668,
         "ferie.Maturato": 7.0,
         "ferie.Saldo": -29.87668,
-        "perm.ex-fs.residuo_AP": 1.33334,
-        "perm.ex-fs.Maturato": 1.33333,
-        "perm.ex-fs.Saldo": 2.66667,
+        "perm_ex-fs.residuo_AP": 1.33334,
+        "perm_ex-fs.Maturato": 1.33333,
+        "perm_ex-fs.Saldo": 2.66667,
         "permessi.residuo_AP": -0.69418,
         "permessi.Maturato": 2.33333,
         "permessi.Saldo": 1.63915

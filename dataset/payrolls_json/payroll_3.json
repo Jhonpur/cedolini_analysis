@@ -1,5 +1,5 @@
 {
-    "info_azienda": {
+    "informazioni_azienda": {
         "nome_azienda": "2bdec252915d8993e7c9a2040018e9947ccd8e856fc5a8c1dadba1ae70251da6",
         "indirizzo_azienda": "1e71dcc67aec80b5dc9e27a30e098f5934dfaf0e6e196e478167442a3a3f1d28",
         "codice_azienda": "000200",
@@ -7,10 +7,10 @@
         "codice_fiscale_azienda": "60701b1b208b8d6ec664ba4bcdfbab4089e0f07eeda8c950a4deafb6a9a6254c",
         "posizione_inps": "06d9571d540365311e7d81cc893374ef55e4b034dc49874708ce8fb70edc55b3",
         "p.a.t. inail": "16bbba14122cc3131cc27bf11acd0b436c98f237533fc768ec49753694d6a771",
-        "filliale": "0000000001 , monza"
+        "filiale": "0000000001 , monza"
     },
-    "info_dipendente": {
-        "nome_e_cognome_dip": "9de0bc75cb8aec818abbacd833e25f7fcef0437d34a3379d07957d06691ad430",
+    "informazioni_dipendente": {
+        "nome_e_cognome_dipendente": "9de0bc75cb8aec818abbacd833e25f7fcef0437d34a3379d07957d06691ad430",
         "indirizzo_dipendente": "6cc0c6dc5305ae9a26719e718b0a686fdb1d4153aa38df15d4b05fa1a009358a",
         "codice_dipendente": "0000003",
         "codice_fiscale_dipendente": "e2bc9ecabdb2e1d358ed1a3dc4fb2b5286f239e6d4cea4fcc155db5a7f55b017",
@@ -167,11 +167,11 @@
         ]
     ],
     "ore_ordinarie": 113.3,
-    "periodo_riferimento": "Dicembre 2024",
+    "periodo_riferimento": "2024-12-01",
     "tipo_lavoro": "Lavoro dipendente",
-    "periodo_di_retribuzione": "Gennaio 2025",
+    "periodo_di_retribuzione": "2025-01-01",
     "variabi_di": "12/2024",
-    "data_di_assunzione": "02-01-1991",
+    "data_di_assunzione": "1991-01-02",
     "data_cessazione": null,
     "OPE": null,
     "tipo_livello": "Livello 2",

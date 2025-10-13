@@ -1,32 +1,64 @@
 version: "3.9"
 services:
   app:
-    build: .
-    container_name: myapp
+    build:
+      context: .
+      dockerfile: Dockerfile.payroll
+    container_name: ollama-python
     depends_on:
-      - db
-    ports:
-      - "8000:8000"  # FastAPI
-      - "3000:3000"  # WebUI
-      - "8888:8888"  # Jupyter Notebook
-    environment:
-      DATABASE_URL: "postgresql://postgres:Smantellato2_@db:5432/mydb"
-      JUPYTER_TOKEN: "mysecret"   # token per sicurezza
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
     volumes:
       - .:/app
+      - ./dataset:/app/dataset
+      - ollama_models:/root/.ollama
+    environment:
+      - LLM_MODEL=phi3:mini
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/cedolini_db
+      - OLLAMA_HOST=http://ollama:11435
+    command: ["python", "main.py"]
+    ports:
+      - "8001:8001"
+
+  ollama:
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama
+    container_name: ollama
+    restart: always
+    ports:
+      - "11435:11435"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11435
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:11435/api/tags || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
   db:
-    image: postgres:16
-    container_name: cedolini-db
+    image: postgres:latest
+    container_name: postgres-db
+    restart: always
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin
-      POSTGRES_DB: cedolini
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cedolini_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker_entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  pgdata:
+  postgres_data:
+  ollama_models:

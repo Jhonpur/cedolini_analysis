@@ -144,26 +144,26 @@ def estrazione_dati_ratei(righe_estratte: list) -> dict:
 
                 #per la prima riga successiva
                 if re.match(r"^[+-]?\d+(?:[.,]\d+)?$", valore_1):      # Se la prima riga successiva è un valore numerico positivo o neg
-                    chiave = riga.strip().replace(" ", "_").lower()
+                    chiave = riga.strip().replace(" ", "_").replace(".","_").lower()
                     dati[chiave+"."+lista_attributi[0]] = convert_to_number(value = valore_1)
                 else:                                   # se non è un valore numerico
-                    chiave = riga.strip().replace(" ", "_").lower()
+                    chiave = riga.strip().replace(" ", "_").replace(".","_").lower()
                     dati[chiave+"."+lista_attributi[0]] = None
 
                 #per la seconda riga successiva
                 if re.match(r"^[+-]?\d+(?:[.,]\d+)?$", valore_2):      # Se la prima riga successiva è un valore numerico positivo o neg
-                    chiave = riga.strip().replace(" ", "_").lower()
+                    chiave = riga.strip().replace(" ", "_").replace(".","_").lower()
                     dati[chiave+"."+lista_attributi[1]] = convert_to_number(value = valore_2)
                 else:                                   # se non è un valore numerico
-                    chiave = riga.strip().replace(" ", "_").lower()
+                    chiave = riga.strip().replace(" ", "_").replace(".","_").lower()
                     dati[chiave+"."+lista_attributi[1]] = None  
 
                 #per la terza  riga successiva
                 if re.match(r"^[+-]?\d+(?:[.,]\d+)?$", valore_3):      # Se la prima riga successiva è un valore numerico positivo o neg
-                    chiave = riga.strip().replace(" ", "_").lower()
+                    chiave = riga.strip().replace(" ", "_").replace(".","_").lower()
                     dati[chiave+"."+lista_attributi[2]] = convert_to_number(value = valore_3)
                 else:                                   # se non è un valore numerico
-                    chiave = riga.strip().replace(" ", "_").lower()
+                    chiave = riga.strip().replace(" ", "_").replace(".","_").lower()
                     dati[chiave+"."+lista_attributi[2]] = None  
 
 

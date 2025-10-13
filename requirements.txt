@@ -31,3 +31,4 @@ langchain-ollama
 faiss-cpu
 tabulate
 ipywidgets
+ollama
