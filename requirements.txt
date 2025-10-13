@@ -33,3 +33,4 @@ ipywidgets
 rapidfuzz
 fastapi
 uvicorn[standard]
+textblob

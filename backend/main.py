@@ -3,9 +3,13 @@ import os
 import json
 import tempfile
 import traceback
+import requests
+import random
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import JSONResponse, FileResponse
-import requests
+from pydantic import BaseModel
+from textblob import TextBlob  # Per la sentiment analysis base
+
 
 # --- Percorsi e import locali ---
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -31,6 +35,9 @@ os.makedirs(JSON_DIR, exist_ok=True)
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = "phi3:mini"  # o un altro modello già scaricato
+
+class PDFRequest(BaseModel):
+    pdf_name: str
 
 # --- Endpoint principale ---
 @app.post("/secure-upload")
@@ -153,3 +160,85 @@ async def analyze_pdf(request: dict):
         print("ERRORE:", e)
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Errore durante l'elaborazione: {str(e)}")
+    
+
+KNOWN_ERRORS_PATH = os.path.join(BASE_DIR, "database", "known_errors.json")
+
+@app.post("/preliminary-analysis")
+async def preliminary_analysis(data: PDFRequest):
+    """
+    Analisi preliminare: usa Ollama + lista di errori noti per controllare il cedolino.
+    """
+    pdf_name = data.pdf_name
+    json_name = os.path.splitext(pdf_name)[0] + ".json"
+    json_path = os.path.join(JSON_DIR, json_name)
+
+    if not os.path.exists(json_path):
+        raise HTTPException(status_code=404, detail=f"File JSON '{json_name}' non trovato.")
+
+    try:
+        # --- Carica dati del cedolino ---
+        with open(json_path, "r", encoding="utf-8") as f:
+            payroll_json = json.load(f)
+
+        # --- Carica errori noti (se esistono) ---
+        known_errors = {}
+        if os.path.exists(KNOWN_ERRORS_PATH):
+            with open(KNOWN_ERRORS_PATH, "r", encoding="utf-8") as f:
+                known_errors = json.load(f)
+
+        # --- Determina chiave identificativa (es. “Azienda 200 dip 03”) ---
+        azienda = payroll_json.get("azienda", "Sconosciuta")
+        dipendente = payroll_json.get("matricola", "") or payroll_json.get("dipendente", "")
+        key = f"{azienda} dip {dipendente}".strip()
+
+        related_errors = known_errors.get(key, [])
+        error_context = "\n".join(f"- {err}" for err in related_errors) if related_errors else "Nessun errore noto registrato."
+
+        # --- Costruisci il prompt per Ollama ---
+        prompt = f"""
+Sei un esperto di paghe e contributi. Analizza il seguente cedolino (anonimizzato)
+e confrontalo con gli errori noti associati all'azienda o al dipendente.
+
+Dati cedolino:
+{json.dumps(payroll_json, ensure_ascii=False, indent=2)}
+
+Errori noti per {key}:
+{error_context}
+
+Domanda: Il cedolino va bene o presenta errori simili a quelli conosciuti?
+Fornisci una risposta sintetica e chiara, indicando se risulta coerente o se ci sono anomalie.
+        """
+
+        # --- Richiesta a Ollama ---
+        payload = {"model": 'gemma:2b', "prompt": prompt, "stream": False}
+        response = requests.post(OLLAMA_URL, json=payload, timeout=360)
+
+        if response.status_code != 200:
+            raise HTTPException(status_code=500, detail=f"Errore Ollama: {response.text}")
+
+        result = response.json()
+        answer = result.get("response", "").strip()
+        print(answer)
+        # --- Sentiment Analysis ---
+        blob = TextBlob(answer)
+        polarity = blob.sentiment.polarity
+        score = round((polarity + 1) / 2, 2)
+
+        if score >= 0.9:
+            sentiment = "positivo"
+        elif score >= 0.6:
+            sentiment = "neutro"
+        else:
+            sentiment = "negativo"
+
+        return {
+            "score": score,
+            "sentiment": sentiment,
+            "ollama_response": answer,
+            "related_errors": related_errors
+        }
+
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Errore durante l'analisi: {str(e)}")
