@@ -34,3 +34,4 @@ rapidfuzz
 fastapi
 uvicorn[standard]
 textblob
+requests

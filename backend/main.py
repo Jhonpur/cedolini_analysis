@@ -259,3 +259,8 @@ async def preliminary_analysis(data: PDFRequest):
     except Exception as e:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Errore durante l'analisi: {str(e)}")
+    
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8001)
