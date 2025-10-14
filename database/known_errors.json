@@ -1,16 +1,37 @@
-{
-  "Azienda 200 dip 03": [
-    "Inserito Fondo Est di 12 al posto di 2 carico dipendente",
-    "Inserito Quas di 150 carico dipendente (spetta solo ai Quadri)"
-  ],
-  "Azienda 200 dip 05": [
-    "Scatti di anzianità aumentati",
-    "3elem diminuito",
-    "Ulteriore detrazione L.207/24 sbagliata"
-  ],
-  "Azienda 200 dip 22": [
-    "Inserito contributo Negri carico dipendente (spetta solo ai Dirigenti)",
-    "Imponibile IRPEF diminuito",
-    "Imposta da pagare alzata"
-  ]
-}
+[
+  {
+    "codice_voce": "Z31000",
+    "descrizione_voce": "Contributo Fondo EST",
+    "campo_controllato": "trattenute",
+    "condizione": "importo != 2.00",
+    "note": "Importo Fondo EST errato (inserito 12 al posto di 2 carico dipendente)"
+  },
+  {
+    "codice_voce": "Z31141",
+    "descrizione_voce": "QU.A.S. Dipendente",
+    "campo_controllato": "trattenute",
+    "condizione": "valore_presente == True",
+    "note": "Inserito Qu.A.S. Dipendente, ma non spetta al livello attuale (solo Quadri)"
+  },
+  {
+    "codice_voce": "SCATTI",
+    "descrizione_voce": "Scatti di anzianità",
+    "campo_controllato": "importo",
+    "condizione": "importo > valore_storico",
+    "note": "Scatti aumentati rispetto al periodo precedente"
+  },
+  {
+    "codice_voce": "3ELEM",
+    "descrizione_voce": "Terzo elemento",
+    "campo_controllato": "importo",
+    "condizione": "importo < valore_storico",
+    "note": "3° elemento diminuito"
+  },
+  {
+    "codice_voce": "F02801",
+    "descrizione_voce": "Ulteriore detrazione L.207/24",
+    "campo_controllato": "importo_base",
+    "condizione": "importo errato rispetto a parametri INPS",
+    "note": "Detrazione non conforme"
+  }
+]

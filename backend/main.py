@@ -192,26 +192,43 @@ async def preliminary_analysis(data: PDFRequest):
         dipendente = payroll_json.get("matricola", "") or payroll_json.get("dipendente", "")
         key = f"{azienda} dip {dipendente}".strip()
 
-        related_errors = known_errors.get(key, [])
-        error_context = "\n".join(f"- {err}" for err in related_errors) if related_errors else "Nessun errore noto registrato."
+        # related_errors = known_errors.get(key, [])
+        # error_context = "\n".join(f"- {err}" for err in related_errors) if related_errors else "Nessun errore noto registrato."
 
-        # --- Costruisci il prompt per Ollama ---
+        error_context = "\n".join(
+            f"- Codice: {err.get('codice_voce', 'N/D')}  |  {err.get('descrizione_voce', '')}  |  Condizione: {err.get('condizione', '')}  |  Note: {err.get('note', '')}"
+            for err in known_errors
+        ) if known_errors else "Nessun errore noto registrato."
+
         prompt = f"""
-Sei un esperto di paghe e contributi. Analizza il seguente cedolino (anonimizzato)
-e confrontalo con gli errori noti associati all'azienda o al dipendente.
+        Sei un esperto di paghe e contributi. Analizza attentamente il seguente cedolino (anonimizzato)
+        e confrontalo con gli errori noti associati all'azienda o al dipendente.
 
-Dati cedolino:
-{json.dumps(payroll_json, ensure_ascii=False, indent=2)}
+        Dati del cedolino:
+        {json.dumps(payroll_json, ensure_ascii=False, indent=2)}
 
-Errori noti per {key}:
-{error_context}
+        Errori noti per {key}:
+        {error_context}
 
-Domanda: Il cedolino va bene o presenta errori simili a quelli conosciuti?
-Fornisci una risposta sintetica e chiara, indicando se risulta coerente o se ci sono anomalie.
+        Istruzioni:
+        1. Identifica se nel cedolino ci sono anomalie che corrispondono o sono simili agli errori noti.
+        2. Descrivi brevemente il motivo (es. importo errato, voce non dovuta, mancanza, etc.).
+        3. Concludi con una valutazione sintetica del sentiment generale:
+        - "positivo" → nessun errore o cedolino coerente
+        - "neutro" → lievi differenze o anomalie minori
+        - "negativo" → errori significativi o ricorrenza di errori noti
+
+        Fornisci la risposta nel seguente formato JSON:
+
+        {{
+        "analisi": "<testo breve con osservazioni>",
+        "valutazione_sentiment": "<positivo | neutro | negativo>",
+        "errori_rilevati": [ "<descrizione_errore1>", "<descrizione_errore2>" ]
+        }}
         """
 
         # --- Richiesta a Ollama ---
-        payload = {"model": 'gemma:2b', "prompt": prompt, "stream": False}
+        payload = {"model": 'phi3:mini', "prompt": prompt, "stream": False}
         response = requests.post(OLLAMA_URL, json=payload, timeout=360)
 
         if response.status_code != 200:
@@ -236,7 +253,7 @@ Fornisci una risposta sintetica e chiara, indicando se risulta coerente o se ci 
             "score": score,
             "sentiment": sentiment,
             "ollama_response": answer,
-            "related_errors": related_errors
+            "related_errors": known_errors
         }
 
     except Exception as e:
