@@ -17,7 +17,7 @@ services:
       - LLM_MODEL=phi3:mini
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/cedolini
       - OLLAMA_HOST=http://ollama:11435
-    command: ["python", "main.py"]
+    command: ["python", "backend/main.py"]
     ports:
       - "8001:8001"
 

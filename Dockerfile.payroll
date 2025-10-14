@@ -27,4 +27,4 @@ VOLUME ["/app/dataset"]
 EXPOSE 8001
 
 # Avvia Python direttamente
-CMD ["python", "main.py"]
+CMD ["python", "backend/main.py"]
