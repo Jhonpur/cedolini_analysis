@@ -3,13 +3,11 @@ import os
 import json
 import tempfile
 import traceback
-import requests
-import random
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import JSONResponse, FileResponse
 from pydantic import BaseModel
 from textblob import TextBlob  # Per la sentiment analysis base
-
+from fastapi.middleware.cors import CORSMiddleware
 
 # --- Percorsi e import locali ---
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -22,9 +20,21 @@ from parser.hashing import anonymize_dict
 # Importa la tua pipeline LangChain + Ollama
 from pipeline_llm import load_vectorstores, run_query, get_payroll_prompt
 
-
 # --- Configurazioni ---
 app = FastAPI()
+
+origins = [
+    "http://localhost:8501",  # indirizzo frontend
+    # altri origin se usi IP o altro
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PDF_DIR = os.path.join(BASE_DIR, "database", "cedolini")
@@ -191,14 +201,6 @@ async def preliminary_analysis(data: PDFRequest):
             with open(KNOWN_ERRORS_PATH, "r", encoding="utf-8") as f:
                 known_errors = json.load(f)
 
-        # --- Determina chiave identificativa (es. “Azienda 200 dip 03”) ---
-        # azienda = payroll_json.get("azienda", "Sconosciuta")
-        # dipendente = payroll_json.get("matricola", "") or payroll_json.get("dipendente", "")
-        # key = f"{azienda} dip {dipendente}".strip()
-
-        # related_errors = known_errors.get(key, [])
-        # error_context = "\n".join(f"- {err}" for err in related_errors) if related_errors else "Nessun errore noto registrato."
-
         error_context = "\n".join(
             f"- Codice: {err.get('codice_voce', 'N/D')}  |  {err.get('descrizione_voce', '')}  |  Condizione: {err.get('condizione', '')}  |  Note: {err.get('note', '')}"
             for err in known_errors
@@ -232,23 +234,11 @@ async def preliminary_analysis(data: PDFRequest):
         """
 
         # --- Richiesta a Ollama ---
-        # prompt
 
         llm = ChatOllama(model=OLLAMA_MODEL, temperature=0, host=OLLAMA_HOST)
         res = llm.invoke(prompt)
 
-        # payload = {"model": 'phi3:mini', "prompt": prompt, "stream": False}
-        # response = requests.post(OLLAMA_HOST, json=payload, timeout=360)
-
-        # if response.status_code != 200:
-        #     raise HTTPException(status_code=500, detail=f"Errore Ollama: {response.text}")
-
-        # result = response.json()
-
-
-        # answer = result.get("response", "").strip()
         answer = res.content.strip()
-
 
         # --- Sentiment Analysis ---
         blob = TextBlob(answer)
