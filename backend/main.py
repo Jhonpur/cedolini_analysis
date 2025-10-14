@@ -33,8 +33,10 @@ JSON_DIR = os.path.join(BASE_DIR, "database", "json_cedolini")
 os.makedirs(PDF_DIR, exist_ok=True)
 os.makedirs(JSON_DIR, exist_ok=True)
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-OLLAMA_MODEL = "phi3:mini"  # o un altro modello già scaricato
+# OLLAMA_URL = "http://localhost:11434/api/generate" # per il mio pc
+# OLLAMA_MODEL = "phi3:mini"  # o un altro modello già scaricato  per il mio pc
+OLLAMA_MODEL = os.getenv("LLM_MODEL", "phi3:mini")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11435")
 
 class PDFRequest(BaseModel):
     pdf_name: str
@@ -164,6 +166,8 @@ async def analyze_pdf(request: dict):
 
 KNOWN_ERRORS_PATH = os.path.join(BASE_DIR, "database", "known_errors.json")
 
+from langchain_ollama import ChatOllama
+
 @app.post("/preliminary-analysis")
 async def preliminary_analysis(data: PDFRequest):
     """
@@ -188,9 +192,9 @@ async def preliminary_analysis(data: PDFRequest):
                 known_errors = json.load(f)
 
         # --- Determina chiave identificativa (es. “Azienda 200 dip 03”) ---
-        azienda = payroll_json.get("azienda", "Sconosciuta")
-        dipendente = payroll_json.get("matricola", "") or payroll_json.get("dipendente", "")
-        key = f"{azienda} dip {dipendente}".strip()
+        # azienda = payroll_json.get("azienda", "Sconosciuta")
+        # dipendente = payroll_json.get("matricola", "") or payroll_json.get("dipendente", "")
+        # key = f"{azienda} dip {dipendente}".strip()
 
         # related_errors = known_errors.get(key, [])
         # error_context = "\n".join(f"- {err}" for err in related_errors) if related_errors else "Nessun errore noto registrato."
@@ -207,7 +211,7 @@ async def preliminary_analysis(data: PDFRequest):
         Dati del cedolino:
         {json.dumps(payroll_json, ensure_ascii=False, indent=2)}
 
-        Errori noti per {key}:
+        Errori noti per:
         {error_context}
 
         Istruzioni:
@@ -228,15 +232,24 @@ async def preliminary_analysis(data: PDFRequest):
         """
 
         # --- Richiesta a Ollama ---
-        payload = {"model": 'phi3:mini', "prompt": prompt, "stream": False}
-        response = requests.post(OLLAMA_URL, json=payload, timeout=360)
+        # prompt
 
-        if response.status_code != 200:
-            raise HTTPException(status_code=500, detail=f"Errore Ollama: {response.text}")
+        llm = ChatOllama(model=OLLAMA_MODEL, temperature=0, host=OLLAMA_HOST)
+        res = llm.invoke(prompt)
 
-        result = response.json()
-        answer = result.get("response", "").strip()
-        print(answer)
+        # payload = {"model": 'phi3:mini', "prompt": prompt, "stream": False}
+        # response = requests.post(OLLAMA_HOST, json=payload, timeout=360)
+
+        # if response.status_code != 200:
+        #     raise HTTPException(status_code=500, detail=f"Errore Ollama: {response.text}")
+
+        # result = response.json()
+
+
+        # answer = result.get("response", "").strip()
+        answer = res.content.strip()
+
+
         # --- Sentiment Analysis ---
         blob = TextBlob(answer)
         polarity = blob.sentiment.polarity

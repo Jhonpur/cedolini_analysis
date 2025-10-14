@@ -13,7 +13,8 @@ import unicodedata
 
 # ---------------- CONFIG ----------------
 # OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://ollama:11435")
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+# OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434") # 5 per il mio pc
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11435")
 
 
 MODEL = os.getenv("LLM_MODEL", "phi3:mini")
