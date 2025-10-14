@@ -23,18 +23,18 @@ from pipeline_llm import load_vectorstores, run_query, get_payroll_prompt
 # --- Configurazioni ---
 app = FastAPI()
 
-origins = [
-    "http://localhost:8501",  # indirizzo frontend
-    # altri origin se usi IP o altro
-]
+# origins = [
+#     "http://localhost:8501",  # indirizzo frontend
+#     # altri origin se usi IP o altro
+# ]
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=origins,
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PDF_DIR = os.path.join(BASE_DIR, "database", "cedolini")
