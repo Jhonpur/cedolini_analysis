@@ -205,8 +205,8 @@ if selected_pdf:
             for err in related_errors:
                 st.markdown(f"- {err}")
 
-        st.markdown("**Risposta completa del modello:**")
-        st.info(ollama_answer)
+        # st.markdown("**Risposta completa del modello:**")
+        # st.info(ollama_answer)
 
 else:
     st.info("Seleziona un cedolino per eseguire l'analisi preliminare.")
