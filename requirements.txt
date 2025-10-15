@@ -1,6 +1,7 @@
 cffi==2.0.0
 charset-normalizer==3.4.3
-cryptography==46.0.1
+pgadmin4==9.8
+cryptography==45.0.*
 numpy==2.3.3
 pandas==2.3.2
 pdfminer.six==20250506

@@ -22,12 +22,6 @@ def convert_to_number(value: str) -> float:
     # Converte in float
     return float(clean_value)
 
-    """Esempio
-    valore = "1.679,00€"
-    numero = convert_to_number(valore)
-    print(numero)   # 👉 1679.0 """
-
-
 
 def regex_to_text(pattern: str) -> str:
     """

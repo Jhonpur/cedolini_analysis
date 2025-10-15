@@ -3,7 +3,7 @@ import json
 from pymupdf_estrattore import estrattore_pymupdf
 from pdfplumber_estrattore import estrattore_pdfplumber
 from extract_voices import extract_voci_variabili
-from hashing import anonymize_dict
+from hashing import anonymize_dict, formatta_date
 
 
 # ---------------- CONFIG ----------------
@@ -11,7 +11,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent  # da parser -> cedolini_analy
 DATASET_DIR = BASE_DIR / "dataset" / "cedolini" / "cleaned"
 OUTPUT_DIR = BASE_DIR / "dataset" / "payrolls_json"  # nuova cartella per i json
 
-# Dizionario dei file PDF di input
+# Dizionario dei file PDF di input, dizionario che mappa ID numerico al path del cedolino così da selezionarlo più facilmente
 PAYROLL_PATHS = {
     3: DATASET_DIR / "Azienda 200 dip 03 - mese 01.2025_clean.pdf",
     5: DATASET_DIR / "Azienda 200 dip 05 - mese 01.2025_clean.pdf",

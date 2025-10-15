@@ -45,7 +45,8 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # === CONFIG BACKEND ===
-BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8001")
+#BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8001")  PER QUANDO SONO IN DOCKER
+BACKEND_URL = "http://localhost:8001"  # per quando sono in locale
 
 # === FUNZIONI ===
 def get_available_pdfs():
@@ -205,8 +206,8 @@ if selected_pdf:
             for err in related_errors:
                 st.markdown(f"- {err}")
 
-        st.markdown("**Risposta completa del modello:**")
-        st.info(ollama_answer)
+        # st.markdown("**Risposta completa del modello:**")
+        # st.info(ollama_answer)
 
 else:
     st.info("Seleziona un cedolino per eseguire l'analisi preliminare.")

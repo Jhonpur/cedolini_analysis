@@ -33,10 +33,10 @@ JSON_DIR = os.path.join(BASE_DIR, "database", "json_cedolini")
 os.makedirs(PDF_DIR, exist_ok=True)
 os.makedirs(JSON_DIR, exist_ok=True)
 
-# OLLAMA_URL = "http://localhost:11434/api/generate" # per il mio pc
-# OLLAMA_MODEL = "phi3:mini"  # o un altro modello già scaricato  per il mio pc
-OLLAMA_MODEL = os.getenv("LLM_MODEL", "phi3:mini")
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11435")
+OLLAMA_URL = "http://localhost:11434/api/generate" # per il mio pc
+OLLAMA_MODEL = "phi3:mini"  # o un altro modello già scaricato  per il mio pc
+# OLLAMA_MODEL = os.getenv("LLM_MODEL", "phi3:mini")
+# OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11435")
 
 class PDFRequest(BaseModel):
     pdf_name: str
@@ -234,7 +234,7 @@ async def preliminary_analysis(data: PDFRequest):
         # --- Richiesta a Ollama ---
         # prompt
 
-        llm = ChatOllama(model=OLLAMA_MODEL, temperature=0, host=OLLAMA_HOST)
+        llm = ChatOllama(model=OLLAMA_MODEL, temperature=0, host=OLLAMA_URL)
         res = llm.invoke(prompt)
 
         # payload = {"model": 'phi3:mini', "prompt": prompt, "stream": False}

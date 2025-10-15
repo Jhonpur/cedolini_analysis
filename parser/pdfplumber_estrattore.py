@@ -22,6 +22,7 @@ il resto dei dati della busta paga verranno registrate come classici dato di un 
 """
 
 #zone del pdf dove andremmo a estrare infomazioni. ogni bbox corrisponde ad una zona del pdf tagliata per rendere l'estrazione piu precisa
+# (x0, y0(top), x1, y1(bottom))
 BBOXES = {
     #==================pagina 1================================
     "azienda": (29, 20, 420, 115), #pagina 1
@@ -94,7 +95,7 @@ BBOXES = {
 
 def convert_to_number(value: str) -> float:
     """funzione che converte un stringa nel suo corrispondente valore numerico.
-    esempio: "1.679,00€" ==> "1679.00
+    esempio: "1.679,00€" ==> 1679.00
     """
     # Rimuove spazi e simboli di valuta
     clean_value = value.replace("€", "").strip()
@@ -107,12 +108,6 @@ def convert_to_number(value: str) -> float:
     
     # Converte in float
     return float(clean_value)
-
-    """Esempio
-    valore = "1.679,00€"
-    numero = convert_to_number(valore)
-    print(numero)   # 👉 1679.0 """
-
 
 
 #funzione che estrae i dati nella sezione azienda
@@ -172,7 +167,7 @@ def funzione_est_periodo_rif(bbox,pdf) -> dict:
 #funzione che estrae dati nella sezione ore lavorate
 def funzione_giorni_ore_lavorate(bbox,pdf) -> dict:
     """riceve come parametri: le coordinate della zona dove andare a fare l'estrazione(bbox), il pdf aperto con pdfplumber(pdf)"""
-    
+    # Dizionario per traduzione abbreviazioni in giorni
     giorni_settimana = {
         "DO":"domenica",
         "LU":"lunedi",
