@@ -21,7 +21,6 @@ sqlalchemy
 alembic
 notebook
 jupyterlab
-aspose-pdf
 langchain
 langchain-openai
 sentence-transformers
@@ -31,4 +30,8 @@ langchain-ollama
 faiss-cpu
 tabulate
 ipywidgets
-ollama
+rapidfuzz
+fastapi
+uvicorn[standard]
+textblob
+requests

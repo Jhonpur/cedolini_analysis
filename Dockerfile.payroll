@@ -27,4 +27,5 @@ VOLUME ["/app/dataset"]
 EXPOSE 8001
 
 # Avvia Python direttamente
-CMD ["python", "main.py"]
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8001"]
+

@@ -3,7 +3,7 @@ import json
 from pymupdf_estrattore import estrattore_pymupdf
 from pdfplumber_estrattore import estrattore_pdfplumber
 from extract_voices import extract_voci_variabili
-from hashing import anonymize_dict, formatta_date
+from hashing import anonymize_dict
 
 
 # ---------------- CONFIG ----------------
