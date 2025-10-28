@@ -32,7 +32,7 @@
         "inps_ore": 139.0
     },
     "minimale": {
-        "minimale_giorni": 1.0,
+        "minimale_giorni": null,
         "minimale_ore": 139.0
     },
     "lavorato": {
@@ -173,7 +173,7 @@
     "variabi_di": "12/2024",
     "data_di_assunzione": "02-01-1991",
     "data_cessazione": null,
-    "OPE": null,
+    "tipo_contratto": "OPE",
     "tipo_livello": "Livello 2",
     "percentuale_part_time": 75.0,
     "giorni_detrazioni": 31.0,
@@ -203,9 +203,9 @@
         "ferie.residuo_AP": -572.11382,
         "ferie.Maturato": 10.5,
         "ferie.Saldo": -561.61382,
-        "perm.ex-fs.residuo_AP": -9.42004,
-        "perm.ex-fs.Maturato": 2.0,
-        "perm.ex-fs.Saldo": -7.42004,
+        "perm_ex-fs.residuo_AP": -9.42004,
+        "perm_ex-fs.Maturato": 2.0,
+        "perm_ex-fs.Saldo": -7.42004,
         "permessi.residuo_AP": -23.86085,
         "permessi.Maturato": 3.5,
         "permessi.Saldo": -20.36085

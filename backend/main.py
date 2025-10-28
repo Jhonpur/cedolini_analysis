@@ -17,8 +17,11 @@ from parser.pdfplumber_estrattore import estrattore_pdfplumber
 from parser.extract_voices import extract_voci_variabili
 from parser.hashing import anonymize_dict
 
+from database.salvataggioDB import salvataggio_su_db
 # Importa la tua pipeline LangChain + Ollama
 from pipeline_llm import load_vectorstores, run_query, get_payroll_prompt
+# Importa il nuovo sistema di validazione basato su regole
+from known_errors import validate_payroll
 
 # --- Configurazioni ---
 app = FastAPI()
@@ -174,14 +177,12 @@ async def analyze_pdf(request: dict):
         raise HTTPException(status_code=500, detail=f"Errore durante l'elaborazione: {str(e)}")
     
 
-KNOWN_ERRORS_PATH = os.path.join(BASE_DIR, "database", "known_errors.json")
-
-from langchain_ollama import ChatOllama
-
 @app.post("/preliminary-analysis")
 async def preliminary_analysis(data: PDFRequest):
     """
-    Analisi preliminare: usa Ollama + lista di errori noti per controllare il cedolino.
+    Analisi preliminare del cedolino utilizzando il sistema di regole deterministiche.
+    Questo approccio applica le regole contrattuali CCNL Terziario Confcommercio
+    senza affidarsi a modelli LLM, garantendo precisione e velocità.
     """
     pdf_name = data.pdf_name
     json_name = os.path.splitext(pdf_name)[0] + ".json"
@@ -191,73 +192,28 @@ async def preliminary_analysis(data: PDFRequest):
         raise HTTPException(status_code=404, detail=f"File JSON '{json_name}' non trovato.")
 
     try:
-        # --- Carica dati del cedolino ---
+        # Carica i dati del cedolino dal JSON
         with open(json_path, "r", encoding="utf-8") as f:
             payroll_json = json.load(f)
 
-        # --- Carica errori noti (se esistono) ---
-        known_errors = {}
-        if os.path.exists(KNOWN_ERRORS_PATH):
-            with open(KNOWN_ERRORS_PATH, "r", encoding="utf-8") as f:
-                known_errors = json.load(f)
+        # Esegui la validazione con il sistema di regole
+        # Questa funzione applica tutte le regole contrattuali e restituisce un report completo
+        validation_result = validate_payroll(payroll_json)
 
-        error_context = "\n".join(
-            f"- Codice: {err.get('codice_voce', 'N/D')}  |  {err.get('descrizione_voce', '')}  |  Condizione: {err.get('condizione', '')}  |  Note: {err.get('note', '')}"
-            for err in known_errors
-        ) if known_errors else "Nessun errore noto registrato."
-
-        prompt = f"""
-        Sei un esperto di paghe e contributi. Analizza attentamente il seguente cedolino (anonimizzato)
-        e confrontalo con gli errori noti associati all'azienda o al dipendente.
-
-        Dati del cedolino:
-        {json.dumps(payroll_json, ensure_ascii=False, indent=2)}
-
-        Errori noti per:
-        {error_context}
-
-        Istruzioni:
-        1. Identifica se nel cedolino ci sono anomalie che corrispondono o sono simili agli errori noti.
-        2. Descrivi brevemente il motivo (es. importo errato, voce non dovuta, mancanza, etc.).
-        3. Concludi con una valutazione sintetica del sentiment generale:
-        - "positivo" → nessun errore o cedolino coerente
-        - "neutro" → lievi differenze o anomalie minori
-        - "negativo" → errori significativi o ricorrenza di errori noti
-
-        Fornisci la risposta nel seguente formato JSON:
-
-        {{
-        "analisi": "<testo breve con osservazioni>",
-        "valutazione_sentiment": "<positivo | neutro | negativo>",
-        "errori_rilevati": [ "<descrizione_errore1>", "<descrizione_errore2>" ]
-        }}
-        """
-
-        # --- Richiesta a Ollama ---
-
-        llm = ChatOllama(model=OLLAMA_MODEL, temperature=0, host=OLLAMA_HOST)
-        res = llm.invoke(prompt)
-
-        answer = res.content.strip()
-
-        # --- Sentiment Analysis ---
-        blob = TextBlob(answer)
-        polarity = blob.sentiment.polarity
-        score = round((polarity + 1) / 2, 2)
-
-        if score >= 0.9:
-            sentiment = "positivo"
-        elif score >= 0.6:
-            sentiment = "neutro"
-        else:
-            sentiment = "negativo"
-
-        return {
-            "score": score,
-            "sentiment": sentiment,
-            "ollama_response": answer,
-            "related_errors": known_errors
-        }
+        # Il risultato contiene già score, sentiment, errori dettagliati e summary
+        # Formato della risposta:
+        # {
+        #   "errori_trovati": [...],  # Lista dettagliata di ogni errore con severity, messaggio, etc.
+        #   "score": 0.85,            # Punteggio da 0 a 1
+        #   "severity_summary": {...}, # Conteggio errori per gravità
+        #   "sentiment": "neutro",    # positivo/neutro/negativo
+        #   "sentiment_message": "..."
+        # }
+        
+        return JSONResponse(
+            content=validation_result,
+            status_code=200
+        )
 
     except Exception as e:
         traceback.print_exc()

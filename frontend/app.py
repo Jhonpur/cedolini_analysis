@@ -163,6 +163,24 @@ def render_analysis_result(score):
     else:
         return "#E74C3C", "❌ Potenziali errori o dati sospetti"
 
+def get_severity_color(severity):
+    """Restituisce il colore corrispondente alla gravità dell'errore"""
+    colors = {
+        "critical": "#E74C3C",  # Rosso
+        "warning": "#F39C12",   # Arancione
+        "info": "#3498DB"      # Blu
+    }
+    return colors.get(severity, "#95A5A6")
+
+def get_severity_icon(severity):
+    """Restituisce l'icona corrispondente alla gravità dell'errore"""
+    icons = {
+        "critical": "🔴",
+        "warning": "🟡",
+        "info": "🔵"
+    }
+    return icons.get(severity, "⚪")
+
 if selected_pdf:
     if "analysis_result" not in st.session_state:
         st.session_state["analysis_result"] = None
@@ -188,26 +206,100 @@ if selected_pdf:
         data = st.session_state["analysis_result"]
         score = data.get("score", 0)
         sentiment = data.get("sentiment", "sconosciuto")
-        ollama_answer = data.get("ollama_response", "")
-        related_errors = data.get("related_errors", [])
+        sentiment_message = data.get("sentiment_message", "")
+        severity_summary = data.get("severity_summary", {})
+        errori_trovati = data.get("errori_trovati", [])
 
         color, verdict = render_analysis_result(score)
 
+        # Card principale con score e sentiment
         st.markdown(f"""
-        <div style="background-color:{color};padding:15px;border-radius:10px;color:white;font-weight:bold;">
-            Punteggio analisi: {score:.2f}<br>
-            Sentiment: {sentiment}<br>
-            {verdict}
+        <div style="background-color:{color};padding:20px;border-radius:10px;color:white;font-weight:bold;margin-bottom:20px;">
+            <div style="font-size:24px;margin-bottom:10px;">{verdict}</div>
+            <div style="font-size:18px;">Punteggio: {score:.2f}/1.00</div>
+            <div style="font-size:16px;opacity:0.9;margin-top:5px;">{sentiment_message}</div>
         </div>
         """, unsafe_allow_html=True)
 
-        if related_errors:
-            st.markdown("**Errori noti correlati:**")
-            for err in related_errors:
-                st.markdown(f"- {err}")
-
-        # st.markdown("**Risposta completa del modello:**")
-        # st.info(ollama_answer)
+        # Summary degli errori per gravità
+        if severity_summary:
+            critical = severity_summary.get("critical", 0)
+            warning = severity_summary.get("warning", 0)
+            info = severity_summary.get("info", 0)
+            totale = severity_summary.get("totale", 0)
+            
+            col1, col2, col3, col4 = st.columns(4)
+            
+            with col1:
+                st.metric("🔴 Critici", critical)
+            with col2:
+                st.metric("🟡 Avvisi", warning)
+            with col3:
+                st.metric("🔵 Info", info)
+            with col4:
+                st.metric("📊 Totale", totale)
+        
+        # Dettaglio errori trovati
+        if errori_trovati:
+            st.markdown("### 📋 Dettaglio Anomalie Rilevate")
+            
+            # Raggruppa per severità
+            errori_per_severity = {
+                "critical": [],
+                "warning": [],
+                "info": []
+            }
+            
+            for errore in errori_trovati:
+                sev = errore.get("severity", "info")
+                errori_per_severity[sev].append(errore)
+            
+            # Mostra prima i critici, poi warning, poi info
+            for severity in ["critical", "warning", "info"]:
+                errori_sev = errori_per_severity[severity]
+                if errori_sev:
+                    severity_labels = {
+                        "critical": "Errori Critici",
+                        "warning": "Avvisi",
+                        "info": "Informazioni"
+                    }
+                    
+                    with st.expander(f"{get_severity_icon(severity)} {severity_labels[severity]} ({len(errori_sev)})", expanded=(severity == "critical")):
+                        for i, errore in enumerate(errori_sev, 1):
+                            codice = errore.get("codice_voce", "N/D")
+                            descrizione = errore.get("descrizione_voce", "")
+                            messaggio = errore.get("messaggio", "")
+                            valore_trovato = errore.get("valore_trovato", "N/D")
+                            valore_atteso = errore.get("valore_atteso", "N/D")
+                            regola = errore.get("regola_violata", "")
+                            
+                            color = get_severity_color(severity)
+                            
+                            st.markdown(f"""
+                            <div style="border-left: 4px solid {color}; padding: 15px; margin-bottom: 15px; background-color: #f9f9f9; border-radius: 5px;">
+                                <div style="font-weight: bold; font-size: 16px; color: #333; margin-bottom: 8px;">
+                                    {i}. {codice} - {descrizione}
+                                </div>
+                                <div style="color: #555; margin-bottom: 8px;">
+                                    {messaggio}
+                                </div>
+                                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                    <div style="flex: 1;">
+                                        <span style="font-weight: bold; color: #888;">Valore trovato:</span><br>
+                                        <span style="color: #E74C3C;">{valore_trovato}</span>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <span style="font-weight: bold; color: #888;">Valore atteso:</span><br>
+                                        <span style="color: #27AE60;">{valore_atteso}</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px; font-size: 12px; color: #888; font-style: italic;">
+                                    Regola: {regola}
+                                </div>
+                            </div>
+                            """, unsafe_allow_html=True)
+        else:
+            st.success("✅ Nessuna anomalia rilevata! Il cedolino appare conforme alle regole contrattuali.")
 
 else:
     st.info("Seleziona un cedolino per eseguire l'analisi preliminare.")

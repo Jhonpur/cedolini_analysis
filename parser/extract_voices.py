@@ -103,6 +103,7 @@ def extract_pdf(path_cedolino=r"dataset/cedolini/cleaned/Azienda 200 dip 22 - me
 def to_float(val):
     if val is None:
         return None
+    # controllo per lettere, se ci sono lasciamo stringa
     s = str(val).strip()
     if re.search(r"[a-zA-Z]", s):
         return s
@@ -142,7 +143,7 @@ def extract_voci_variabili(path, busta_dict):
 
 def clean_string(s: str, campo=False) -> str:
 
-    s = s.replace("(", " ").replace(")", " ")           # 1. Sostituire parentesi tonde con spazi
+    #s = s.replace("(", " ").replace(")", " ")           # 1. Sostituire parentesi tonde con spazi
     s = re.sub(r'(\d,\d+)\s+(ORE|GG)', r'\1_\2', s)     # 2. Attaccare "ORE" e "GG" al numero precedente con "_"
     s = re.sub(r'(\d,\d+)\s+%', r'\1_%', s)             # 3. Attaccare "%" al numero precedente con "_"
 
@@ -222,7 +223,10 @@ def extract_values(lista_info_campi):
     colonne[-1] = (colonne[-1][0], colonne[-1][1], len(header))  # estendi ultima colonna
 
     # val_re = re.compile(r"[0-9\._A-Za-z]+,[0-9\._A-Za-z]+")
-    val_re = re.compile(r"[\w\.%]+,[\w\.%]+")
+
+    #val_re = re.compile(r"[\w\.%]+,[\w\.%]+")    ORIGINALE
+    val_re = re.compile(r"\(?[\w\.%\-]+,[\w\.%\-]+\)?")
+
 
     tabella = []
     for riga in lista_info_campi[1:]:
@@ -274,7 +278,8 @@ def gestisci_riga_speciale(riga: str):
         "COMPETENZE": None,
     }
 
-    num_pattern = re.compile(r"\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?")
+    #num_pattern = re.compile(r"\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?")   ORIGINALE
+    num_pattern = re.compile(r"\(?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?\)?")
 
     # --- Caso 1: Residuo ---
     if "Residuo" in riga:
