@@ -16,6 +16,9 @@ PAYROLL_PATHS = {
     3: DATASET_DIR / "Azienda 200 dip 03 - mese 01.2025_clean.pdf",
     5: DATASET_DIR / "Azienda 200 dip 05 - mese 01.2025_clean.pdf",
     22: DATASET_DIR / "Azienda 200 dip 22 - mese 01.2025_clean.pdf",
+    3: DATASET_DIR / "Azienda 200 dip 03 - mese 01.2025_clean.pdf",
+    5: DATASET_DIR / "Azienda 200 dip 05 - mese 01.2025_clean.pdf",
+    22: DATASET_DIR / "Azienda 200 dip 22 - mese 01.2025_clean.pdf",
 }
 
 
@@ -50,6 +53,7 @@ def main():
 
     payroll_path = PAYROLL_PATHS[payroll_id]
     print(f"\nElaborazione payroll: {payroll_path}")
+    print(f"\nElaborazione payroll: {payroll_path}")
 
     # Estraggo i dati
     busta_dict = estrai_busta(payroll_path)
@@ -68,7 +72,17 @@ def main():
 
     with output_path.open("w", encoding="utf-8") as f:
         json.dump(json_hash, f, ensure_ascii=False, indent=4)
+    # Anonimizzazione (se necessario)
+    json_hash = anonymize_dict(busta_dict)
 
+    # ---- Salvataggio JSON ----
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)  # crea la cartella se non esiste
+    output_path = OUTPUT_DIR / f"payroll_{payroll_id}.json"
+
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(json_hash, f, ensure_ascii=False, indent=4)
+
+    print(f"\nDati salvati in: {output_path.resolve()}")
     print(f"\nDati salvati in: {output_path.resolve()}")
 
 

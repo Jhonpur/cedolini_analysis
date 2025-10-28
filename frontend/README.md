@@ -1,52 +1,33 @@
-# Frontend WebUI
+# Documentazione del Frontend Streamlit – Payroll AGM
 
-<!-- FROM node:18-alpine
+**Streamlit** è un framework open-source per la creazione rapida di interfacce web dedicate a progetti di data science, machine learning o analisi dati. È pensato per essere semplice, veloce e interattivo, permettendo agli sviluppatori di costruire dashboard e app front-end scrivendo solo Python, senza bisogno di HTML, CSS o JavaScript.
 
-WORKDIR /usr/src/app
+Caratteristiche principali:
+- Interfacce web con zero configurazione front-end
+- Aggiornamenti automatici in tempo reale
+- Supporto a elementi dinamici come grafici, file uploader, chatbot e altro
+- Ideale per prototipi e tool interni
 
-COPY package*.json ./
-RUN npm install
+## Funzionalità dell'applicazione
+Questa applicazione consente di caricare, analizzare e interrogare in modo interattivo cedolini paga (PDF). Si interfaccia con un backend via REST API per eseguire analisi e chat basate su LLM.
 
-COPY . .
+## Architettura generale
+Frontend: Streamlit
+Backend: REST API (non incluso qui)
+Comunicazione: tramite chiamate HTTP al backend (http://localhost:8001 o configurabile con BACKEND_URL)
 
-EXPOSE 3001
-CMD ["npm", "start"] -->
-
-
-# OpenWebUI
-
-
-- Non devo scrivere codice come in React, ma devo preparare dei tools in JSON o Python
-- OpenWebUI usa la connessione diretta a ollama, quindi si può conversare in real-tie con il modello e grazie ai tool si possono richiamare i diversi endpoint
-
-
-
-# dockerfile openwebui
-🔍 Spiegazione passo-passo
-🧩 Fase 1 – Node Builder
-
-Usa node:20 per compilare il frontend Svelte.
-
-Installa le dipendenze e crea la build statica (npm run build → produce /app/build).
-
-🧩 Fase 2 – Python Backend
-
-Usa python:3.11-slim per un’immagine leggera.
-
-Installa le dipendenze dal requirements.txt di Open WebUI.
-
-Copia dentro:
-
-il backend Python (/backend)
-
-il frontend statico già buildato (/frontend/build)
-
-Avvia il backend integrato con FastAPI, che serve anche i file statici.
-
-
-
-
-
-dentro open-web ui
-
-npm install --legacy-peer-deps // per problema legato a dipendenzenp
+## Funzionalità principali
+1. Anteprima PDF
+Sidebar che mostra l’anteprima del cedolino selezionato tramite un iframe.
+Recupero dinamico della lista PDF disponibili tramite /list-pdf.
+2. Upload Cedolini
+Permette di caricare nuovi cedolini .pdf attraverso un uploader.
+I file vengono inviati al backend via POST /secure-upload.
+3. Analisi Preliminare
+Analizza il contenuto del PDF selezionato per identificare anomalie.
+Chiamata API: POST /preliminary-analysis con pdf_name.
+Mostra il punteggio, il sentiment, e un verdetto visivo (✅, ⚠️, ❌) con eventuali errori noti.
+4. Chat con LLM
+Chat interattiva con un modello linguistico (LLM) basato sul contenuto del PDF selezionato.
+Chiamata API: POST /analyze con pdf_name e question
+La conversazione è mantenuta nello stato della sessione Streamlit.
